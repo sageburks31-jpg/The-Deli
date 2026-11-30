@@ -5,6 +5,7 @@ import java.math.*;
 public class Bread {
     String name;
     String inclusionsName;
+    boolean toasted = false;
     BigDecimal price;
     BigDecimal calory;
 
@@ -15,6 +16,13 @@ public class Bread {
         this.calory = calory;
     }
     public Bread() {}
+
+    public boolean isToasted() {
+        return toasted;
+    }
+    public void setToasted(boolean toasted) {
+        this.toasted = toasted;
+    }
 
     public String getName() {
         return name;
@@ -45,10 +53,11 @@ public class Bread {
     }
 
     public String toRow() {
-        return String.format("name: %s | inclusions: %s | price: $%s | calories: %%%s",
+        return String.format("name: %s | inclusions: %s | price: $%s | is toasted: %b | calories: %%%s",
                 name,
                 inclusionsName,
                 price,
+                toasted,
                 calory);
     }
 }

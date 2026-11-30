@@ -7,6 +7,7 @@ public class SandWich {
 
     String name;
     BigDecimal basePrice = null;
+    boolean warm = false;
     Bread bread = new Bread();
     ArrayList<Filling> fillingsList = new ArrayList<>();
 
@@ -16,6 +17,9 @@ public class SandWich {
         this.fillingsList = fillingsList;
     }
     public SandWich() {}
+
+    public boolean isWarm() {return warm;}
+    public void setWarm(boolean warm) {this.warm = warm;}
 
     public String getName() {
         return name;
@@ -53,10 +57,11 @@ public class SandWich {
             stringOfToRowList.append(fillingsList.get(i).toRow());
             if (i<getFillingsList().size()) {stringOfToRowList.append("|");}
         }
-        return String.format("name: %s | basePrice: %s | bread: %s | list of fillings %s",
+        return String.format("name: %s | basePrice: %s | bread: %s | is warm: %b | list of fillings %s",
                 name,
                 basePrice,
                 bread.toRow(),
+                warm,
                 stringOfToRowList);
     }
 
