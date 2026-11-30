@@ -13,8 +13,7 @@ public class Condiment extends Filling {
         this.amount = amount;
     }
 
-    public Condiment() {
-    }
+    public Condiment() {}
     public Condiment(String name, int count, BigDecimal price, BigDecimal calory) {
         super(name, count, price, calory);
     }
@@ -25,6 +24,9 @@ public class Condiment extends Filling {
     public void setAmount(int amount) {
         this.amount = amount;
     }
+
+
+
 
     @Override
     public String toRow() {

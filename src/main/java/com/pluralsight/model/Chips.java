@@ -12,8 +12,7 @@ public class Chips {
         this.price = price;
         this.count = count;
     }
-    public Chips() {
-    }
+    public Chips() {}
 
     public String getType() {
         return type;
@@ -35,6 +34,9 @@ public class Chips {
     public void setCount(int count) {
         this.count = count;
     }
+
+
+
 
     String toRow() {
         return String.format("type: %s | price: %s | count: %d",
