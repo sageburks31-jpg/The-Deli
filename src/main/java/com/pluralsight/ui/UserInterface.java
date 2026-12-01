@@ -40,6 +40,7 @@ public class UserInterface {
     private static void runCustomOrder() {
         String input;
         String[] correctInputs = {"s", "r", "l", "0"};
+        boolean simpleInput;
         do {
             SandWich sandWich = new SandWich();
             input = inputToCorrectInput("""
@@ -100,7 +101,7 @@ public class UserInterface {
                 answer here ->:"""+" ", correctInputs);
 
                 int count = 1;
-                switch (input){
+                switch (input) {
                     case "m" -> {
                         input = String.valueOf(promptToInt("""
                                 what kind of meat would you like?
@@ -114,22 +115,7 @@ public class UserInterface {
                                 
                                 answer here ->:"""+" "));
 
-                        correctInputs = new String[] {"y"};
-                        boolean simpleInput = inputToCorrectBoolean("""
-                                would you like extra meat?
-                                Y - yes
-                                N - no
-                                0 return to main menu
-                                
-                                answer here ->:"""+" ",correctInputs);
-
-                        if (simpleInput) {
-                            count += promptToInt("""
-                                    how much extra meat would you like?
-                                    
-                                    answer amount(number) here ->:"""+" ");
-                        }
-
+                        count = getCount(count);
                         Meat meat = new Meat(switch (Integer.parseInt(input)) {
                             case 1 -> "steak";
                             case 2 -> "ham";
@@ -139,16 +125,62 @@ public class UserInterface {
                             case 6 -> "bacon";
                             default -> "";
                         }, count);
-
+                        sandWich.addToFillings(meat);
 
                     }
-                    case "c" -> {}
+                    case "c" -> {
+                        input = String.valueOf(promptToInt("""
+                                1 - American
+                                2 - provolone
+                                3 - cheddar
+                                4 - Swiss
+                                
+                                answer here ->:"""+" "));
+
+                        count = getCount(count);
+                        Cheese cheese = new Cheese(switch (Integer.parseInt(input)) {
+                            case 1 -> "American";
+                            case 2 -> "provolone";
+                            case 3 -> "cheddar";
+                            case 4 -> "Swiss";
+                            default -> "";
+                        }, count);
+                        sandWich.addToFillings(cheese);
+                    }
                 }
 
+                correctInputs = new String[] {"y"};
+                simpleInput = inputToCorrectBoolean("""
+                                would you like something else with that?
+                                Y - yes
+                                N - no
+                                0 return to main menu
+                                
+                                answer here ->:"""+" ",correctInputs);
+                if (simpleInput) {i -=1;}
             }
 
 
         } while (!input.equals("0"));
+    }
+
+    private static int getCount(int count) {
+        String[] correctInputs = new String[] {"y"};
+        boolean simpleInput = inputToCorrectBoolean("""
+                would you like extra slices?
+                Y - yes
+                N - no
+                0 return to main menu
+                
+                answer here ->:"""+" ",correctInputs);
+
+        if (simpleInput) {
+            count += promptToInt("""
+                    how much extra meat would you like?
+                    
+                    answer amount(number) here ->:"""+" ");
+        }
+        return count;
     }
 
     private static String inputToCorrectInput(String prompt, String[] correctAnswers) {
