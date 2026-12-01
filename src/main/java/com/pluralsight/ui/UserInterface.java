@@ -113,6 +113,7 @@ public class UserInterface {
             }
         }
     }
+
     private static void runChipOrder() {
         String input = "";
         String[] correctInputs;
