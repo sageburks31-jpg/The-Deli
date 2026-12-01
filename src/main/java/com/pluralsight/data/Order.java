@@ -44,4 +44,9 @@ public class Order {
         }
         return totalPrice;
     }
+
+    public String toOrderRecite() {
+        String s;
+        return super.toString();
+    }
 }

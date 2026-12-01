@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.data.Order;
 import com.pluralsight.model.*;
 import java.util.Scanner;
 
@@ -7,6 +8,7 @@ public class UserInterface {
 
     static Scanner scanner = new Scanner(System.in);
     static boolean aBoolean = false;
+    static Order order = new Order();
 
     public static void runMainMenu(){
         int input;
@@ -50,7 +52,7 @@ public class UserInterface {
                 case "1" -> runCustomSandwichOrder();
                 case "2" -> runDrinkOrder();
                 case "3" -> runChipOrder();
-                case "4" ->{}
+                case "4" -> runCheckOut();
             }
         } while (aBoolean);
 
@@ -77,9 +79,9 @@ public class UserInterface {
                             """, new String[]{"1","2","3","0"});
 
                     switch (output) {
-                    case "1" -> {}
-                    case "2" -> {}
-                    case "3" -> {}
+                    case "1" -> drink.setSize(1);
+                    case "2" -> drink.setSize(2);
+                    case "3" -> drink.setSize(3);
                     }
                 }
                 case "flavor" -> {
@@ -92,9 +94,10 @@ public class UserInterface {
                             """, new String[]{"1","2","3","0"});
 
                     switch (output) {
-                        case "1" -> {}
-                        case "2" -> {}
-                        case "3" -> {}
+                        case "1" -> drink.setFlavor("cola");
+                        case "2" -> drink.setFlavor("tea");
+                        case "3" -> drink.setFlavor("water");
+                        case "0" -> a -= 2;
                     }
                 }
                 case "loop" -> {
@@ -105,7 +108,11 @@ public class UserInterface {
                             """, new String[]{"1","2"});
 
                     switch (output) {
-                        case "1" -> {}
+                        case "1" -> {
+                            a = 0;
+                            order.addToMenuItems(drink);
+                            drink = new Drink();
+                        }
                         case "2" -> {}
                     }
 
@@ -221,7 +228,7 @@ public class UserInterface {
                         case "2" -> bread.setInclusionsName("wheat");
                         case "3" -> bread.setInclusionsName("rye");
                         case "4" -> bread.setInclusionsName("wrap");
-                        case "5" -> i -= 1;
+                        case "5" -> i -= 2;
                     }
 
                     correctInputs = new String[]{"y", "n", "0"};
@@ -270,7 +277,7 @@ public class UserInterface {
 
                                 count = getCount(count);
                                 Meat meat;
-                                if (input.equals("7") || input.equals("0")) {if (input.equals("7")) i -= 1;}
+                                if (input.equals("7") || input.equals("0")) {if (input.equals("7")) i -= 2;}
                                 else {
                                     meat = new Meat(switch (Integer.parseInt(input)) {
                                         case 1 -> "steak";
@@ -299,7 +306,7 @@ public class UserInterface {
                                         answer here ->:""" + " ", new int[]{-1, 6}));
 
                                 count = getCount(count);
-                                if (input.equals("5") || input.equals("0")) {if (input.equals("5")) i -= 1;}
+                                if (input.equals("5") || input.equals("0")) {if (input.equals("5")) i -= 2;}
                                 else {
                                     Cheese cheese = new Cheese(switch (Integer.parseInt(input)) {
                                         case 1 -> "American";
@@ -323,6 +330,7 @@ public class UserInterface {
                 
                 enter command here -> (Y/N):"""+" ",new String[]{"y"});
         if (simpleInput) {
+
             aBoolean = true;
         }
     }
