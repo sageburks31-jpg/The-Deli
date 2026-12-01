@@ -3,15 +3,14 @@ package com.pluralsight.model;
 import java.math.*;
 
 public class Bread {
-    String name;
+    //String name;
     String inclusionsName;
     boolean toasted = false;
-    BigDecimal price;
+    int size;
 
-    public Bread(String name, String inclusionsName, BigDecimal price) {
-        this.name = name;
+    public Bread(String inclusionsName, int size) {
         this.inclusionsName = inclusionsName;
-        this.price = price;
+        this.size = size;
     }
     public Bread() {}
 
@@ -22,13 +21,6 @@ public class Bread {
         this.toasted = toasted;
     }
 
-    public String getName() {
-        return name;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public String getInclusionsName() {
         return inclusionsName;
     }
@@ -36,20 +28,26 @@ public class Bread {
         this.inclusionsName = inclusionsName;
     }
 
+    public int getSize() {
+        return size;
+    }
+    public void setSize(int size) {
+        this.size = size;
+    }
+
     public BigDecimal getPrice() {
-        return price;
+        return new BigDecimal(switch (size) {
+            case 4 -> "5.50";
+            case 8 -> "7.00";
+            case 12 -> "8.50";
+            default -> String.valueOf(size);
+        });
     }
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
-
-
 
     public String toRow() {
-        return String.format("name: %s | inclusions: %s | price: $%s | is toasted: %b ",
-                name,
+        return String.format(" inclusions: %s | size: $%d | is toasted: %b ",
                 inclusionsName,
-                price,
+                size,
                 toasted);
     }
 }
