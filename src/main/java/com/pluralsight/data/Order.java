@@ -6,9 +6,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Order {
-    ArrayList<Drink> drinks = new ArrayList<>();
-    ArrayList<Chips> chips = new ArrayList<>();
-    ArrayList<SandWich> sandWiches = new ArrayList<>();
+    static ArrayList<Drink> drinks = new ArrayList<>();
+    static ArrayList<Chips> chips = new ArrayList<>();
+    static ArrayList<SandWich> sandWiches = new ArrayList<>();
     BigDecimal totalPrice;
     BigDecimal cheeseBasePrice = new BigDecimal(".75");
 
