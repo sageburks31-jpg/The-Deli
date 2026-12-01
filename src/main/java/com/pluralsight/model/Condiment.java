@@ -9,13 +9,13 @@ public class Condiment extends Filling {
         this.amount = amount;
     }
     public Condiment(String name, int count, BigDecimal price, BigDecimal calory, int amount) {
-        super(name, count, price, calory);
+        super(name, count);
         this.amount = amount;
     }
 
     public Condiment() {}
-    public Condiment(String name, int count, BigDecimal price, BigDecimal calory) {
-        super(name, count, price, calory);
+    public Condiment(String name, int count) {
+        super(name, count);
     }
 
     public int getAmount() {
@@ -30,10 +30,8 @@ public class Condiment extends Filling {
 
     @Override
     public String toRow() {
-        return String.format("name: %s | amount: %%%d | price: $%s | calories: %%%s",
-                name,
-                amount,
-                price,
-                calory);
+        return String.format("name: %s | amount: %%%d ",
+                getName(),
+                amount);
     }
 }

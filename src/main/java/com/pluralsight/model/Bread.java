@@ -7,13 +7,11 @@ public class Bread {
     String inclusionsName;
     boolean toasted = false;
     BigDecimal price;
-    BigDecimal calory;
 
-    public Bread(String name, String inclusionsName, BigDecimal price, BigDecimal calory) {
+    public Bread(String name, String inclusionsName, BigDecimal price) {
         this.name = name;
         this.inclusionsName = inclusionsName;
         this.price = price;
-        this.calory = calory;
     }
     public Bread() {}
 
@@ -45,22 +43,13 @@ public class Bread {
         this.price = price;
     }
 
-    public BigDecimal getCalory() {
-        return calory;
-    }
-    public void setCalory(BigDecimal calory) {
-        this.calory = calory;
-    }
-
-
 
 
     public String toRow() {
-        return String.format("name: %s | inclusions: %s | price: $%s | is toasted: %b | calories: %%%s",
+        return String.format("name: %s | inclusions: %s | price: $%s | is toasted: %b ",
                 name,
                 inclusionsName,
                 price,
-                toasted,
-                calory);
+                toasted);
     }
 }

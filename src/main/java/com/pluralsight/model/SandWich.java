@@ -5,15 +5,16 @@ import java.util.*;
 
 public class SandWich {
 
+    int size = 4;
     String name;
     BigDecimal basePrice = null;
     boolean warm = false;
     Bread bread = new Bread();
     ArrayList<Filling> fillingsList = new ArrayList<>();
 
-    public SandWich(String name, BigDecimal basePrice, ArrayList<Filling> fillingsList) {
+    public SandWich(String name, int size, ArrayList<Filling> fillingsList) {
         this.name = name;
-        this.basePrice = basePrice;
+        this.size = size;
         this.fillingsList = fillingsList;
     }
     public SandWich() {}
@@ -28,7 +29,7 @@ public class SandWich {
         this.name = name;
     }
 
-    public BigDecimal getBasePrice() {
+    public BigDecimal getPrice() {
         return basePrice;
     }
     public void setBasePrice(BigDecimal basePrice) {
@@ -41,6 +42,32 @@ public class SandWich {
     public void setFillingsList(ArrayList<Filling> fillingsList) {
         this.fillingsList = fillingsList;
     }
+    public void addToFillings(Filling filling) {
+        for (int i = 0; i <= fillingsList.size()-1; i++) {
+            Filling filling1 = fillingsList.get(i);
+            if (filling1.getName().equals(filling.getName())) {
+                filling.addCount();
+                break;
+            }
+        }
+    }
+    public void removeFromFillingsByName(String name) {
+        for (int i = 0; i <= fillingsList.size()-1; i++) {
+            Filling filling = fillingsList.get(i);
+            if (filling.getName().equals(name)) {
+                if (filling.getCount()>1) {fillingsList.get(i).minusCount();}
+                else {fillingsList.remove(i);}
+                break;
+            }
+        }
+    }
+
+    public int getSize() {
+        return size;
+    }
+    public void setSize(int size) {
+        this.size = size;
+    }
 
     public Bread getBread() {
         return bread;
@@ -48,8 +75,6 @@ public class SandWich {
     public void setBread(Bread bread) {
         this.bread = bread;
     }
-
-
 
 
     public String toRow() {
