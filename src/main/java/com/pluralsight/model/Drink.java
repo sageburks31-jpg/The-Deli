@@ -2,8 +2,8 @@ package com.pluralsight.model;
 
 import java.math.*;
 
-public class Drink {
-    int size;
+public class Drink extends MenuItem {
+    int size = 0;
     String flavor;
     BigDecimal basePrice;
 
@@ -21,9 +21,6 @@ public class Drink {
         this.flavor = flavor;
     }
 
-    public BigDecimal getBasePrice() {
-        return basePrice;
-    }
     public void setBasePrice(BigDecimal basePrice) {
         this.basePrice = basePrice;
     }
@@ -33,6 +30,16 @@ public class Drink {
                 size,
                 flavor,
                 basePrice);
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return switch (size) {
+            case 1 -> new BigDecimal("2");
+            case 2 -> new BigDecimal("2.5");
+            case 3 -> new BigDecimal("3");
+            default -> new BigDecimal(2);
+        };
     }
 }
 

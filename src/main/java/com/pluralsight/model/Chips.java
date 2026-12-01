@@ -2,9 +2,9 @@ package com.pluralsight.model;
 
 import java.math.BigDecimal;
 
-public class Chips {
+public class Chips extends MenuItem{
     String type;
-    BigDecimal price;
+    BigDecimal price = new BigDecimal("1.50");
     int count = 1;
 
     public Chips(String type, BigDecimal price, int count) {

@@ -3,24 +3,20 @@ package com.pluralsight.model;
 import java.math.*;
 import java.util.*;
 
-public class SandWich {
+public class Sandwich extends MenuItem{
 
-    int size = 4;
-    String name;
-    BigDecimal basePrice = null;
-    boolean warm = false;
-    Bread bread = new Bread();
-    ArrayList<Filling> fillingsList = new ArrayList<>();
+    private int size = 4;
+    private String name;
+    private BigDecimal basePrice = null;
+    private Bread bread = new Bread();
+    private ArrayList<Filling> fillingsList = new ArrayList<>();
 
-    public SandWich(String name, int size, ArrayList<Filling> fillingsList) {
+    public Sandwich(String name, int size, ArrayList<Filling> fillingsList) {
         this.name = name;
         this.size = size;
         this.fillingsList = fillingsList;
     }
-    public SandWich() {}
-
-    public boolean isWarm() {return warm;}
-    public void setWarm(boolean warm) {this.warm = warm;}
+    public Sandwich() {}
 
     public String getName() {
         return name;
@@ -30,7 +26,8 @@ public class SandWich {
     }
 
     public BigDecimal getPrice() {
-        return basePrice;
+        BigDecimal fillingTotalPrice = fillingsList.stream().map(Filling::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
+        return fillingTotalPrice.add(bread.getPrice());
     }
     public void setBasePrice(BigDecimal basePrice) {
         this.basePrice = basePrice;
@@ -85,11 +82,10 @@ public class SandWich {
             stringOfToRowList.append(fillingsList.get(i).toRow());
             if (i<getFillingsList().size()) {stringOfToRowList.append("|");}
         }
-        return String.format("name: %s | basePrice: %s | bread: %s | is warm: %b | list of fillings %s",
+        return String.format("name: %s | basePrice: %s | bread: %s | list of fillings %s",
                 name,
                 basePrice,
                 bread.toRow(),
-                warm,
                 stringOfToRowList);
     }
 

@@ -6,6 +6,7 @@ import java.util.Scanner;
 public class UserInterface {
 
     static Scanner scanner = new Scanner(System.in);
+    static boolean aBoolean = false;
 
     public static void runMainMenu(){
         int input;
@@ -16,18 +17,14 @@ public class UserInterface {
                     Welcome to the Deli
                     
                     how may I help you today?
-                     1. To See menu
-                     2. To make an order
-                     3. To make a custom order
-                    |
-                     0. To end program
+                    
+                     1). To make an order
+                     0). To end program
                     """);
             input = promptToIntRange("please enter your response here ->: ", new int[]{-1, 4});
 
-            switch (input) {
-                case 1 -> displayFoodMenu();
-                case 2 -> runNewOrder();
-                case 3 -> runCustomOrder();
+            if (input == 1) {
+                runOrderItemMenu();
             }
 
         } while (input != 0);
@@ -35,16 +32,150 @@ public class UserInterface {
 
     private static void displayFoodMenu() {}
 
-    private static void runNewOrder() {}
+    private static void runOrderItemMenu() {
+        do {
+            aBoolean = false;
+            String input = inputToCorrectInput("""
+                            
+                            what would you like to order?
+                            
+                            1) sandwich
+                            2) drink
+                            3) chips
+                            4) checkout
+                            0) return to main menu
+                            
+                            answer here ->:""" + " ", new String[]{"1", "2", "3", "4", "0"});
+            switch (input) {
+                case "1" -> runCustomSandwichOrder();
+                case "2" -> runDrinkOrder();
+                case "3" -> runChipOrder();
+                case "4" ->{}
+            }
+        } while (aBoolean);
 
-    private static void runCustomOrder() {
+    }
+
+    private static void runCheckOut() {}
+
+    private static void runDrinkOrder() {
+        String input = "";
+        String[] correctInputs;
+        boolean simpleInput;
+        String[] actionList = {"size", "flavor", "loop"};
+        Drink drink = new Drink();
+        for (int a = 0; a < actionList.length; a++) {
+            String action = actionList[a];
+            switch (action) {
+                case "size" -> {
+                    String output = inputToCorrectInput("""
+                            what size drink would you like?
+                            1). small
+                            2). medium
+                            3). large
+                            0). cancel
+                            """, new String[]{"1","2","3","0"});
+
+                    switch (output) {
+                    case "1" -> {}
+                    case "2" -> {}
+                    case "3" -> {}
+                    }
+                }
+                case "flavor" -> {
+                    String output = inputToCorrectInput("""
+                            what flavor of drink would you like?
+                            1). cola
+                            2). tea
+                            3). water
+                            0). cancel
+                            """, new String[]{"1","2","3","0"});
+
+                    switch (output) {
+                        case "1" -> {}
+                        case "2" -> {}
+                        case "3" -> {}
+                    }
+                }
+                case "loop" -> {
+                    String output = inputToCorrectInput("""
+                            would you like another drink?
+                            1). yes
+                            2). no
+                            """, new String[]{"1","2"});
+
+                    switch (output) {
+                        case "1" -> {}
+                        case "2" -> {}
+                    }
+
+                }
+            }
+        }
+    }
+    private static void runChipOrder() {
+        String input = "";
+        String[] correctInputs;
+        boolean simpleInput;
+        String[] actionList = {"size", "flavor", "loop"};
+        Drink drink = new Drink();
+        for (int a = 0; a < actionList.length; a++) {
+            String action = actionList[a];
+            switch (action) {
+                case "size" -> {
+                    String output = inputToCorrectInput("""
+                            what size bag of chips would you like?
+                            1). small
+                            2). medium
+                            3). large
+                            0). cancel
+                            """, new String[]{"1","2","3","0"});
+
+                    switch (output) {
+                        case "1" -> {}
+                        case "2" -> {}
+                        case "3" -> {}
+                    }
+                }
+                case "flavor" -> {
+                    String output = inputToCorrectInput("""
+                            what flavor of chip would you like?
+                            1). lays
+                            2). Cheetos
+                            3). Doritos
+                            0). cancel
+                            """, new String[]{"1","2","3","0"});
+
+                    switch (output) {
+                        case "1" -> {}
+                        case "2" -> {}
+                        case "3" -> {}
+                    }
+                }
+                case "loop" -> {
+                    String output = inputToCorrectInput("""
+                            would you like another bag of chips?
+                            1). yes
+                            2). no
+                            """, new String[]{"1","2"});
+
+                    switch (output) {
+                        case "1" -> {}
+                        case "2" -> {}
+                    }
+
+                }
+            }
+        }
+    }
+    private static void runCustomSandwichOrder() {
         String input = "";
         String[] correctInputs;
         boolean simpleInput;
         String[] actionList = {"size", "bread", "filling"};
 
         for (int i = 0; i < actionList.length; i++) {
-            SandWich sandWich = new SandWich();
+            Sandwich sandWich = new Sandwich();
             Bread bread;
             bread = new Bread();
 
@@ -72,25 +203,25 @@ public class UserInterface {
                 }
 
                 case "bread" -> {
-                    correctInputs = new String[]{"we", "wt", "wt", "re", "wp", "0"};
+                    correctInputs = new String[]{"1", "2", "3", "4", "5", "0"};
                     input = inputToCorrectInput("""
                             
                             what kind of bread do you want for sandwich?
                             
-                            WE. for white bread
-                            WT. wheat bread
-                            RE. rye bread
-                            WP. wrap bread
-                            RR. to go back to the previous
+                            1. for white bread
+                            2. wheat bread
+                            3. rye bread
+                            4. wrap bread
+                            5. to go back to the previous
                             0. return to main menu
                             
                             answer here ->:""" + " ", correctInputs);
                     switch (input) {
-                        case "we" -> bread.setInclusionsName("white");
-                        case "wt" -> bread.setInclusionsName("wheat");
-                        case "re" -> bread.setInclusionsName("rye");
-                        case "wp" -> bread.setInclusionsName("wrap");
-                        case "rr" -> i -= 1;
+                        case "1" -> bread.setInclusionsName("white");
+                        case "2" -> bread.setInclusionsName("wheat");
+                        case "3" -> bread.setInclusionsName("rye");
+                        case "4" -> bread.setInclusionsName("wrap");
+                        case "5" -> i -= 1;
                     }
 
                     correctInputs = new String[]{"y", "n", "0"};
@@ -155,6 +286,9 @@ public class UserInterface {
                             }
                             case "c" -> {
                                 input = String.valueOf(promptToIntRange("""
+                                        
+                                        what kind of cheese do you want?
+                                        
                                         1 - American
                                         2 - provolone
                                         3 - cheddar
@@ -178,22 +312,18 @@ public class UserInterface {
                                 }
                             }
                         }
-                        if (j == 1) {
-                            correctInputs = new String[]{"y"};
-                            simpleInput = inputToCorrectBoolean("""
-                                    would you like something else with that?
-                                    Y - yes
-                                    N - no
-                                    0 return to main menu
-                                    
-                                    answer here ->:""" + " ", correctInputs);
-                            if (simpleInput) {
-                                j -= 1;
-                            }
-                        }
                     }
                 }
             }
+        }
+
+        simpleInput = inputToCorrectBoolean("""
+                
+                Would you like anything else with that order?
+                
+                enter command here -> (Y/N):"""+" ",new String[]{"y"});
+        if (simpleInput) {
+            aBoolean = true;
         }
     }
 
@@ -209,7 +339,7 @@ public class UserInterface {
 
         if (simpleInput) {
             count += promptToInt("""
-                    how much extra meat would you like?
+                    how many extra slices would you like?
                     
                     answer amount(number) here ->:"""+" ");
         }
