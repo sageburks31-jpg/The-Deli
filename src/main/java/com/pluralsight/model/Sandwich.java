@@ -59,8 +59,8 @@ public class Sandwich extends MenuItem{
         }
     }
 
-    public int getSize() {
-        return size;
+    public String getSize() {
+        return size+"";
     }
     public void setSize(int size) {
         this.size = size;
@@ -73,6 +73,8 @@ public class Sandwich extends MenuItem{
         this.bread = bread;
     }
 
+
+    public String toResite(){return "sandwich:         " + getPrice() + "\n" + fillingsList.stream().map(filling -> getName()+"\n").toString();}
 
     public String toRow() {
         StringBuilder stringOfToRowList;

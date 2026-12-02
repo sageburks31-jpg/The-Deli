@@ -7,8 +7,8 @@ public class Drink extends MenuItem {
     String flavor;
     BigDecimal basePrice;
 
-    public int getSize() {
-        return size;
+    public String getSize() {
+        return size+"";
     }
     public void setSize(int size) {
         this.size = size;

@@ -6,6 +6,7 @@ public class Chips extends MenuItem{
     String type;
     BigDecimal price = new BigDecimal("1.50");
     int count = 1;
+    String size;
 
     public Chips(String type, BigDecimal price, int count) {
         this.type = type;
@@ -23,6 +24,15 @@ public class Chips extends MenuItem{
 
     public BigDecimal getPrice() {
         return price;
+    }
+
+    @Override
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
     }
     public void setPrice(BigDecimal price) {
         this.price = price;

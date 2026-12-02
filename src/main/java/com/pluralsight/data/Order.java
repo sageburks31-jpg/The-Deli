@@ -46,7 +46,17 @@ public class Order {
     }
 
     public String toOrderRecite() {
-        String s;
-        return super.toString();
+        StringBuilder s = new StringBuilder(" --- Order resite ---\n");
+        for (Sandwich sandWish : sandWishes) {
+            s.append(sandWish.toResite());
+        }
+        for (Drink drink : drinks) {
+            s.append(drink.toRow()).append("\n");
+        }
+        for (Chips chip : chips) {
+            s.append(chip.getType()).append("size: ").append(chip.getSize()).append(" price: ").append(chip.getPrice()).append("\n");
+        }
+        s.append(getTotalPrice());
+        return s.toString();
     }
 }

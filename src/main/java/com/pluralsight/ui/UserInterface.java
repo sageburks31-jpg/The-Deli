@@ -7,12 +7,11 @@ import java.util.Scanner;
 public class UserInterface {
 
     static Scanner scanner = new Scanner(System.in);
-    static boolean aBoolean = false;
+    static boolean aBoolean = true;
     static Order order = new Order();
 
     public static void runMainMenu(){
         int input;
-
         do {
             System.out.print("""
                     
@@ -24,19 +23,12 @@ public class UserInterface {
                      0). To end program
                     """);
             input = promptToIntRange("please enter your response here ->: ", new int[]{-1, 4});
-
-            if (input == 1) {
-                runOrderItemMenu();
-            }
-
+            if (input == 1) runOrderItemMenu();
         } while (input != 0);
     }
 
-    private static void displayFoodMenu() {}
-
     private static void runOrderItemMenu() {
         do {
-            aBoolean = false;
             String input = inputToCorrectInput("""
                             
                             what would you like to order?
@@ -55,20 +47,35 @@ public class UserInterface {
                 case "4" -> runCheckOut();
             }
         } while (aBoolean);
-
     }
 
-    private static void runCheckOut() {}
+    private static void runCheckOut() {
+        System.out.println(order.toOrderRecite());
+        String command = inputToCorrectInput("""
+                
+                would you like to make new order?
+                answer here ->(Y/N):"""+" ",new String[]{"y","n"});
+        switch (command) {
+            case "y" -> {
+                aBoolean = true;
+                order = new Order();
+            }
+            case "n" -> {
+                command = inputToCorrectInput("""
+                
+                would you like to leave a tip?
+                answer here ->(Y/N):"""+" ",new String[]{"y","n"});
+                if (command.equals("y")) {promptToInt("enter tip here ->: ");}
+            }
+        }
+    }
 
     private static void runDrinkOrder() {
-        String input = "";
-        String[] correctInputs;
-        boolean simpleInput;
         String[] actionList = {"size", "flavor", "loop"};
         Drink drink = new Drink();
+
         for (int a = 0; a < actionList.length; a++) {
-            String action = actionList[a];
-            switch (action) {
+            switch (actionList[a]) {
                 case "size" -> {
                     String output = inputToCorrectInput("""
                             what size drink would you like?
@@ -82,6 +89,7 @@ public class UserInterface {
                     case "1" -> drink.setSize(1);
                     case "2" -> drink.setSize(2);
                     case "3" -> drink.setSize(3);
+                    case "0" -> a -= 2;
                     }
                 }
                 case "flavor" -> {
@@ -107,28 +115,19 @@ public class UserInterface {
                             2). no
                             """, new String[]{"1","2"});
 
-                    switch (output) {
-                        case "1" -> {
-                            a = 0;
-                            order.addToMenuItems(drink);
-                            drink = new Drink();
-                        }
-                        case "2" -> {}
-                    }
-
+                    order.addToMenuItems(drink);
+                    if (output.equals("1")) {a = 0; drink = new Drink();}
                 }
             }
         }
     }
+
     private static void runChipOrder() {
-        String input = "";
-        String[] correctInputs;
-        boolean simpleInput;
         String[] actionList = {"size", "flavor", "loop"};
-        Drink drink = new Drink();
+        Chips chips = new Chips();
+
         for (int a = 0; a < actionList.length; a++) {
-            String action = actionList[a];
-            switch (action) {
+            switch (actionList[a]) {
                 case "size" -> {
                     String output = inputToCorrectInput("""
                             what size bag of chips would you like?
@@ -137,11 +136,11 @@ public class UserInterface {
                             3). large
                             0). cancel
                             """, new String[]{"1","2","3","0"});
-
                     switch (output) {
-                        case "1" -> {}
-                        case "2" -> {}
-                        case "3" -> {}
+                        case "1" -> chips.setSize("small");
+                        case "2" -> chips.setSize("medium");
+                        case "3" -> chips.setSize("large");
+                        case "0" -> a += actionList.length;
                     }
                 }
                 case "flavor" -> {
@@ -152,11 +151,11 @@ public class UserInterface {
                             3). Doritos
                             0). cancel
                             """, new String[]{"1","2","3","0"});
-
                     switch (output) {
-                        case "1" -> {}
-                        case "2" -> {}
-                        case "3" -> {}
+                        case "1" -> chips.setType("Lays");
+                        case "2" -> chips.setType("Cheetos");
+                        case "3" -> chips.setType("Doritos");
+                        case "0" -> a -= 2;
                     }
                 }
                 case "loop" -> {
@@ -165,33 +164,32 @@ public class UserInterface {
                             1). yes
                             2). no
                             """, new String[]{"1","2"});
-
-                    switch (output) {
-                        case "1" -> {}
-                        case "2" -> {}
-                    }
-
+                    order.addToMenuItems(chips);
+                    if (output.equals("1")) {chips = new Chips(); a = 0;}
                 }
             }
         }
     }
+
     private static void runCustomSandwichOrder() {
         String input = "";
         String[] correctInputs;
+
         boolean simpleInput;
-        String[] actionList = {"size", "bread", "filling"};
+        String[] actionList = {"size", "bread", "filling", "loop"};
+
+        Sandwich sandWich = new Sandwich();
+        Bread bread;
+        bread = new Bread();
 
         for (int i = 0; i < actionList.length; i++) {
-            Sandwich sandWich = new Sandwich();
-            Bread bread;
-            bread = new Bread();
-
             if (input.equals("0")) {break;}
+            if (i < 0) i = 0;
 
             switch(actionList[i]) {
 
                 case "size" -> {
-                    correctInputs = new String[]{"s", "r", "l", "0"};
+                    correctInputs = new String[] {"s", "r", "l", "0"};
                     input = inputToCorrectInput("""
                             
                             what size do you want your sandwich?
@@ -206,6 +204,7 @@ public class UserInterface {
                         case "s" -> sandWich.setSize(4);
                         case "r" -> sandWich.setSize(8);
                         case "l" -> sandWich.setSize(12);
+                        case "0" -> i = actionList.length;
                     }
                 }
 
@@ -219,7 +218,7 @@ public class UserInterface {
                             2. wheat bread
                             3. rye bread
                             4. wrap bread
-                            5. to go back to the previous
+                            5. to go back to the previous line
                             0. return to main menu
                             
                             answer here ->:""" + " ", correctInputs);
@@ -229,6 +228,7 @@ public class UserInterface {
                         case "3" -> bread.setInclusionsName("rye");
                         case "4" -> bread.setInclusionsName("wrap");
                         case "5" -> i -= 2;
+                        case "0" -> i = actionList.length;
                     }
 
                     correctInputs = new String[]{"y", "n", "0"};
@@ -306,7 +306,10 @@ public class UserInterface {
                                         answer here ->:""" + " ", new int[]{-1, 6}));
 
                                 count = getCount(count);
-                                if (input.equals("5") || input.equals("0")) {if (input.equals("5")) i -= 2;}
+                                if (input.equals("5") || input.equals("0")) {
+                                    if (input.equals("5")) i -= 2;
+                                    else i = actionList.length;
+                                }
                                 else {
                                     Cheese cheese = new Cheese(switch (Integer.parseInt(input)) {
                                         case 1 -> "American";
@@ -318,20 +321,30 @@ public class UserInterface {
                                     sandWich.addToFillings(cheese);
                                 }
                             }
+                            case "s" -> j = 2;
+                            case "r" -> {
+                                j = 2;
+                                i -= 2;
+                            }
+                            case "0" -> i = actionList.length;
                         }
                     }
                 }
-            }
-        }
 
-        simpleInput = inputToCorrectBoolean("""
+                case "loop" -> {
+                    simpleInput = inputToCorrectBoolean("""
                 
-                Would you like anything else with that order?
+                Would you like to add another sandwich in this order?
                 
                 enter command here -> (Y/N):"""+" ",new String[]{"y"});
-        if (simpleInput) {
-
-            aBoolean = true;
+                    order.addToMenuItems(sandWich);
+                    if (simpleInput) {
+                        i =0;
+                        sandWich = new Sandwich();
+                        bread = new Bread();
+                    }
+                }
+            }
         }
     }
 
@@ -363,10 +376,7 @@ public class UserInterface {
             input = scanner.nextLine().toLowerCase().trim();
 
             for (String correctAnswer : correctAnswers) {
-                if (input.equals(correctAnswer)) {
-                    isCorrect = true;
-                    break;
-                }
+                if (input.equals(correctAnswer)) {isCorrect = true; break;}
             }
             if (!isCorrect) {System.out.println("invalid command");}
         }
@@ -380,10 +390,7 @@ public class UserInterface {
         input = scanner.nextLine().toLowerCase().trim();
 
         for (String correctAnswer : correctAnswers) {
-            if (input.equals(correctAnswer)) {
-                isCorrect = true;
-                break;
-            }
+            if (input.equals(correctAnswer)) {isCorrect = true; break;}
         }
 
         return isCorrect;
@@ -394,15 +401,12 @@ public class UserInterface {
         do {
             System.out.print(prompt);
             String input = scanner.nextLine().toLowerCase().trim();
-            try {
-                output = Integer.parseInt(input);
-                break;
-            } catch (NumberFormatException e) {
-                System.out.println("invalid command");
-            }
+            try {output = Integer.parseInt(input); break;}
+            catch (NumberFormatException e) {System.out.println("invalid command");}
         } while (true);
         return output;
     }
+
     private static int promptToIntRange(String prompt,int[] range) {
         int output;
         do {
@@ -417,5 +421,4 @@ public class UserInterface {
         } while (true);
         return output;
     }
-
 }
