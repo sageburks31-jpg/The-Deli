@@ -7,22 +7,31 @@ public class Drink extends MenuItem {
     String flavor;
     BigDecimal basePrice;
 
+    public Drink() {setPrices();}
+
     public String getSize() {
-        return size+"";
+        return switch (size){
+            case 3 -> "large";
+            case 2 -> "medium";
+            default -> "small";
+        };
     }
     public void setSize(int size) {
         this.size = size;
     }
 
-    public String getFlavor() {
-        return flavor;
-    }
     public void setFlavor(String flavor) {
         this.flavor = flavor;
     }
+    public String getFlavor() {
+        return flavor;
+    }
 
-    public void setBasePrice(BigDecimal basePrice) {
-        this.basePrice = basePrice;
+    private void setPrices() {
+        //base
+        setSmallPrice(BigDecimal.valueOf(1));
+        setMediumPrice(BigDecimal.valueOf(2));
+        setLargePrice(BigDecimal.valueOf(3));
     }
 
     public String toRow(){
@@ -35,10 +44,9 @@ public class Drink extends MenuItem {
     @Override
     public BigDecimal getPrice() {
         return switch (size) {
-            case 1 -> new BigDecimal("2");
-            case 2 -> new BigDecimal("2.5");
-            case 3 -> new BigDecimal("3");
-            default -> new BigDecimal(2);
+            case 2 -> new BigDecimal("2.50");
+            case 3 -> new BigDecimal("3.00");
+            default -> new BigDecimal("2.00");
         };
     }
 }

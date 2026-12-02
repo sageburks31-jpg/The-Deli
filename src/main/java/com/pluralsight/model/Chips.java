@@ -8,11 +8,6 @@ public class Chips extends MenuItem{
     int count = 1;
     String size;
 
-    public Chips(String type, BigDecimal price, int count) {
-        this.type = type;
-        this.price = price;
-        this.count = count;
-    }
     public Chips() {}
 
     public String getType() {
@@ -25,17 +20,16 @@ public class Chips extends MenuItem{
     public BigDecimal getPrice() {
         return price;
     }
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
 
     @Override
     public String getSize() {
         return size;
     }
-
     public void setSize(String size) {
         this.size = size;
-    }
-    public void setPrice(BigDecimal price) {
-        this.price = price;
     }
 
     public int getCount() {
@@ -44,9 +38,6 @@ public class Chips extends MenuItem{
     public void setCount(int count) {
         this.count = count;
     }
-
-
-
 
     String toRow() {
         return String.format("type: %s | price: %s | count: %d",

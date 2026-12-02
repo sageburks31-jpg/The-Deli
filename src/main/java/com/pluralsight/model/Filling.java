@@ -3,8 +3,8 @@ package com.pluralsight.model;
 import java.math.BigDecimal;
 
 public class Filling {
-    private String name;
-    private int size = 4;
+    private String name = "";
+    private int size = 0;
     private int count = 1;
 
     //base prices
@@ -21,18 +21,11 @@ public class Filling {
     public Filling(String name, int count) {
         this.name = name;
         this.count = count;
-    }
-    public Filling(String name, int size, int count) {
-        this.name = name;
-        this.size = size;
-        this.count = count;
+        size = 4;
     }
 
     public String getName() {
         return name;
-    }
-    public void setName(String name) {
-        this.name = name;
     }
 
     public void addCount() {
@@ -87,8 +80,6 @@ public class Filling {
             default -> throw new IllegalStateException("Unexpected value: " + size);
         };
     }
-
-
 
     public String toRow(){
         return String.format("name: %s | count: %d",

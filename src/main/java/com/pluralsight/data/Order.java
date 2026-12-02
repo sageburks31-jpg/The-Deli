@@ -10,22 +10,6 @@ public class Order {
     static ArrayList<Drink> drinks = new ArrayList<>();
     static ArrayList<Chips> chips = new ArrayList<>();
     static ArrayList<Sandwich> sandWishes = new ArrayList<>();
-    BigDecimal cheeseBasePrice = new BigDecimal(".75");
-
-    public ArrayList<Drink> getDrinks() {
-        return drinks;
-    }
-    public Drink getDrinksItem(int index) {
-        return drinks.get(index);
-    }
-
-    public ArrayList<Chips> getChips() {
-        return chips;
-    }
-
-    public ArrayList<Sandwich> getSandWishes() {
-        return sandWishes;
-    }
 
     public void addToMenuItems(MenuItem menuItem) {
         menuItems.add(menuItem);
@@ -46,17 +30,28 @@ public class Order {
     }
 
     public String toOrderRecite() {
-        StringBuilder s = new StringBuilder(" --- Order resite ---\n");
-        for (Sandwich sandWish : sandWishes) {
-            s.append(sandWish.toResite());
+        StringBuilder s = new StringBuilder(" ----- Order resite -----\n\n");
+        if (!sandWishes.isEmpty()) {
+            s.append("Sandwiches\n");
+            for (Sandwich sandWish : sandWishes) {
+                s.append(sandWish.toResite()).append("\n");
+            }
         }
-        for (Drink drink : drinks) {
-            s.append(drink.toRow()).append("\n");
+
+        if (!drinks.isEmpty()) {
+            s.append("Drinks\n");
+            for (Drink drink : drinks) {
+                s.append(drink.getSize()).append(" ").append(drink.getFlavor()).append(": $").append(drink.getPrice()).append("\n");
+            }
         }
-        for (Chips chip : chips) {
-            s.append(chip.getType()).append("size: ").append(chip.getSize()).append(" price: ").append(chip.getPrice()).append("\n");
+
+        if (!chips.isEmpty()) {
+            s.append("\nChips\n");
+            for (Chips chip : chips) {
+                s.append(chip.getSize()).append(" ").append(chip.getType()).append(": $").append(chip.getPrice()).append("\n");
+            }
         }
-        s.append(getTotalPrice());
+        s.append("\nTotal Price: ").append("$").append(getTotalPrice());
         return s.toString();
     }
 }

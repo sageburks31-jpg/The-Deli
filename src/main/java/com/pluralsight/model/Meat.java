@@ -4,9 +4,10 @@ import java.math.*;
 
 public class Meat extends Filling {
 
-    public Meat() {}
+    //public Meat() {setPrices();}
     public Meat(String name, int count) {
         super(name, count);
+        setPrices();
     }
     private void setPrices() {
         //base
@@ -19,7 +20,6 @@ public class Meat extends Filling {
         setExtraMediumPrice(BigDecimal.valueOf(1));
         setExtraLargePrice(BigDecimal.valueOf(1.5));
     }
-
 
     @Override
     public String toRow() {
