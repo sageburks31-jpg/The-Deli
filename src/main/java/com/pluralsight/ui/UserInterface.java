@@ -1,7 +1,9 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.data.Order;
+import com.pluralsight.data.*;
 import com.pluralsight.model.*;
+
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -54,29 +56,59 @@ public class UserInterface {
     }
 
     private static void runCheckOut() {
-        System.out.println(order.toOrderRecite());
-        String command = inputToCorrectInput("""
-                
-                would you like to make new order?
-                
-                
-                answer command
-                here ->(Y/N):"""+" ",new String[]{"y","n"});
-        switch (command) {
-            case "y" -> {
-                aBoolean = true;
-                order = new Order();
-            }
-            case "n" -> {
-                command = inputToCorrectInput("""
-                
+        String[] actionTitleList = {"tip request", "receipt", "new order"};
+        String[] actionList = {
+                """
+
                 would you like to leave a tip?
                 
                 
                 answer command
-                here ->(Y/N):"""+" ",new String[]{"y","n"});
-                if (command.equals("y")) {promptToInt("enter tip here ->: ");}
+                here ->(Y/N):""" + " ",
+                """
+                
+                would you like to see your receipt?
+                
+                
+                answer command
+                here ->(Y/N):""" + " ",
+                """
+                
+                would you like to place a new order?
+                
+                
+                answer command
+                here ->(Y/N):""" + " ",
+                """
+                
+                would you like to save your previous receipt
+                answer command
+                
+                
+                here ->(Y/N):"""+" "
+        };
+
+        String command;
+        for (int i = 0; i < actionTitleList.length; i++) {
+            command = inputToCorrectInput(actionList[i], new String[]{"y", "n"});
+
+            switch (actionTitleList[i]) {
+                case "receipt" -> {if (command.equals("y")) {System.out.println(order.toOrderRecite());}}
+                case "tip request" -> {
+                    if (command.equals("y")) {
+                        Order.setTip(new BigDecimal(String.valueOf(promptToInt("enter tip amount here ->: "))));
+                    }
+                }
+                case "new order" -> {if (command.equals("y")) {aBoolean = true;}}
             }
+        }
+        command = inputToCorrectInput(actionList[3], new String[]{"y", "n"});
+        if (command.equals("y")) {
+            ReceiptWriter.addToReceipts(order.toOrderRecite());
+            ReceiptWriter.exportReceipt(true);
+        }
+        if (aBoolean) {
+            order = new Order();
         }
     }
 

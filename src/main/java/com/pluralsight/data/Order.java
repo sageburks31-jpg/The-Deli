@@ -4,12 +4,22 @@ import com.pluralsight.model.*;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Order {
-    static ArrayList<MenuItem> menuItems = new ArrayList<>();
-    static ArrayList<Drink> drinks = new ArrayList<>();
-    static ArrayList<Chips> chips = new ArrayList<>();
-    static ArrayList<Sandwich> sandWishes = new ArrayList<>();
+    private final ArrayList<MenuItem> menuItems = new ArrayList<>();
+    private final ArrayList<Drink> drinks = new ArrayList<>();
+    private final ArrayList<Chips> chips = new ArrayList<>();
+    private final ArrayList<Sandwich> sandWishes = new ArrayList<>();
+    private static BigDecimal tip = BigDecimal.ZERO;
+
+    public Order() {
+        tip = BigDecimal.ZERO;
+    }
+
+    public static void setTip(BigDecimal tip) {
+        Order.tip = tip;
+    }
 
     public void addToMenuItems(MenuItem menuItem) {
         menuItems.add(menuItem);
@@ -26,7 +36,7 @@ public class Order {
         for (MenuItem menuItem : menuItems) {
             totalPrice = totalPrice.add(menuItem.getPrice());
         }
-        return totalPrice;
+        return totalPrice.add(tip);
     }
 
     public String toOrderRecite() {
@@ -37,19 +47,20 @@ public class Order {
                 s.append(sandWish.toResite()).append("\n");
             }
         }
-
         if (!drinks.isEmpty()) {
             s.append("Drinks\n");
             for (Drink drink : drinks) {
                 s.append(drink.getSize()).append(" ").append(drink.getFlavor()).append(": $").append(drink.getPrice()).append("\n");
             }
         }
-
         if (!chips.isEmpty()) {
             s.append("\nChips\n");
             for (Chips chip : chips) {
                 s.append(chip.getSize()).append(" ").append(chip.getType()).append(": $").append(chip.getPrice()).append("\n");
             }
+        }
+        if (!Objects.equals(tip, BigDecimal.ZERO)) {
+            s.append("\n Tips\nTip: ").append(tip);
         }
         s.append("\nTotal Price: ").append("$").append(getTotalPrice());
         return s.toString();

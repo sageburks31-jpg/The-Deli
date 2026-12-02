@@ -8,13 +8,19 @@ public class ReceiptWriter {
     static String receiptName = "Receipt";
 
     public static void exportReceipt(boolean append) {
+        String nameReceipt = receiptName;
+        if (append) nameReceipt += receiptStrings.size()-1;
         try {
-            FileWriter fileWriter = new FileWriter(receiptName, append);
+            FileWriter fileWriter = new FileWriter(nameReceipt, append);
             BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
             bufferedWriter.append(receiptStrings.get(receiptStrings.size()-1));
 
             bufferedWriter.newLine();
             bufferedWriter.close();
         } catch(IOException e) {System.out.println(e);}
+    }
+
+    public static void addToReceipts(String receipt) {
+        receiptStrings.add(receipt);
     }
 }
