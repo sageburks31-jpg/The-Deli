@@ -30,7 +30,7 @@ public class Order {
     }
 
     public String toOrderRecite() {
-        StringBuilder s = new StringBuilder(" ----- Order resite -----\n\n");
+        StringBuilder s = new StringBuilder(" ----- Order Receipt -----\n\n");
         if (!sandWishes.isEmpty()) {
             s.append("Sandwiches\n");
             for (Sandwich sandWish : sandWishes) {

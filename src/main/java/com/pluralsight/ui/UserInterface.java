@@ -94,7 +94,7 @@ public class UserInterface {
                             1). small
                             2). medium
                             3). large
-                            0). cancel
+                            0). cancel and go back to previous line
                             
                             answer command here ->:"""+" ", new String[]{"1","2","3","0"});
 
@@ -113,7 +113,7 @@ public class UserInterface {
                             1). cola
                             2). tea
                             3). water
-                            0). cancel
+                            0). cancel and go back to previous line
                             
                             answer command here ->:"""+" ", new String[]{"1","2","3","0"});
 
@@ -134,10 +134,10 @@ public class UserInterface {
                             
                             
                             answer command
-                            here ->:"""+" ", new String[]{"1","2"});
+                            here ->:"""+" ", new String[]{"1","2","n","y"});
 
                     order.addToMenuItems(drink);
-                    if (output.equals("1")) {a = 0; drink = new Drink();}
+                    if (output.equals("1") || output.equals("y")) {a = 0; drink = new Drink();}
                 }
             }
         }
