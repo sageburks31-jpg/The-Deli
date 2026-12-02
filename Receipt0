@@ -1,0 +1,37 @@
+ ----- Order Receipt -----
+
+Sandwiches
+sandwich:         $3.0
+
+4 steak
+2 cheddar
+
+Drinks
+small cola: $2.00
+small cola: $2.00
+
+Chips
+large Doritos: $1.50
+
+ Tips
+Tip: 5
+Total Price: $13.50
+ ----- Order Receipt -----
+
+Sandwiches
+sandwich:         $10.00
+
+white toasted bread
+         4 steak
+         2 provolone
+
+Drinks
+medium cola: $2.50
+small cola: $2.00
+
+Chips
+large Lays: $1.50
+
+ Tips
+Tip: $5
+Total Price: $21.00

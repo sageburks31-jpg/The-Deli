@@ -17,7 +17,11 @@ public class ReceiptWriter {
 
             bufferedWriter.newLine();
             bufferedWriter.close();
-        } catch(IOException e) {System.out.println(e);}
+        } catch(IOException e) {print(String.valueOf(e));}
+    }
+
+    public static void print(String text){
+        System.out.println(text);
     }
 
     public static void addToReceipts(String receipt) {

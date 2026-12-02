@@ -169,7 +169,7 @@ public class UserInterface {
                             here ->:"""+" ", new String[]{"1","2","n","y"});
 
                     order.addToMenuItems(drink);
-                    if (output.equals("1") || output.equals("y")) {a = 0; drink = new Drink();}
+                    if (output.equals("1") || output.equals("y")) {a = -1; drink = new Drink();}
                 }
             }
         }
@@ -227,9 +227,9 @@ public class UserInterface {
                             
                             
                             answer command
-                            here ->:"""+" ", new String[]{"1","2"});
+                            here ->:"""+" ", new String[]{"1","2","y","n"});
                     order.addToMenuItems(chips);
-                    if (output.equals("1")) {chips = new Chips(); a = 0;}
+                    if (output.equals("1") || output.equals("y")) {chips = new Chips(); a = -1;}
                 }
             }
         }
@@ -271,7 +271,6 @@ public class UserInterface {
                         case "0" -> i = actionList.length;
                     }
                 }
-
                 case "bread" -> {
                     correctInputs = new String[]{"1", "2", "3", "4", "5", "0"};
                     input = inputToCorrectInput("""
@@ -306,8 +305,10 @@ public class UserInterface {
                             
                             answer here ->:""" + " ", correctInputs);
                     if (input.equals("y")) {
-                        sandWich.getBread().setToasted(true);
+                        bread.setToasted(true);
                     }
+                    bread.setSize(Integer.parseInt(sandWich.getSize()));
+                    sandWich.setBread(bread);
                 }
 
                 case "filling" -> {
@@ -405,7 +406,7 @@ public class UserInterface {
                 enter command here -> (Y/N):"""+" ",new String[]{"y"});
                     order.addToMenuItems(sandWich);
                     if (simpleInput) {
-                        i =0;
+                        i = -1;
                         sandWich = new Sandwich();
                         bread = new Bread();
                     }

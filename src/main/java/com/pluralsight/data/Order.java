@@ -60,7 +60,7 @@ public class Order {
             }
         }
         if (!Objects.equals(tip, BigDecimal.ZERO)) {
-            s.append("\n Tips\nTip: ").append(tip);
+            s.append("\nTips\nTip: $").append(tip);
         }
         s.append("\nTotal Price: ").append("$").append(getTotalPrice());
         return s.toString();
