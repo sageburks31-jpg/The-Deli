@@ -8,7 +8,7 @@ import java.util.Scanner;
 public class UserInterface {
 
     static Scanner scanner = new Scanner(System.in);
-    static boolean aBoolean = true;
+    static boolean isOrderOpen = true;
     static Order order = new Order();
 
     public static void runMainMenu(){
@@ -29,7 +29,6 @@ public class UserInterface {
             if (input == 1) runOrderItemMenu();
         } while (input != 0);
     }
-
     private static void runOrderItemMenu() {
         order = new Order();
         do {
@@ -49,12 +48,11 @@ public class UserInterface {
                 case "2" -> runDrinkOrder();
                 case "3" -> runChipOrder();
                 case "4" -> runCheckOut();
-                case "0" -> aBoolean = false;
+                case "0" -> isOrderOpen = false;
             }
-        } while (aBoolean);
-        aBoolean = true;
+        } while (isOrderOpen);
+        isOrderOpen = true;
     }
-
     private static void runCheckOut() {
         boolean wantReceipt = false;
         String[] actionTitleList = {"tip request", "confirm", "receipt", "new order"};
@@ -114,7 +112,8 @@ public class UserInterface {
                         Order.setTip(new BigDecimal(String.valueOf(promptToInt("enter tip amount here ->: "))));
                     }
                 }
-                case "new order" -> {if (command.equals("n")) {aBoolean = false;}}
+                case "new order" -> {if (command.equals("n")) {
+                    isOrderOpen = false;}}
             }
             if (actionTitleList[i].equals("new order")) {
                 break;
@@ -195,7 +194,6 @@ public class UserInterface {
             }
         }
     }
-
     private static void runChipOrder() {
         String[] actionList = {"size", "flavor", "loop"};
         Chips chips = new Chips();
@@ -255,9 +253,8 @@ public class UserInterface {
             }
         }
     }
-
     private static void runCustomSandwichOrder() {
-        String input = "";
+        String input;
         String[] correctInputs;
 
         boolean simpleInput;
@@ -268,11 +265,8 @@ public class UserInterface {
         bread = new Bread();
 
         for (int i = 0; i < actionList.length; i++) {
-            if (input.equals("0")) {break;}
             if (i < 0) i = 0;
-
             switch(actionList[i]) {
-
                 case "size" -> {
                     correctInputs = new String[] {"s", "r", "l", "0"};
                     input = inputToCorrectInput("""
@@ -497,7 +491,6 @@ public class UserInterface {
         } while (true);
         return output;
     }
-
     private static int promptToIntRange(String prompt,int[] range) {
         int output;
         do {
