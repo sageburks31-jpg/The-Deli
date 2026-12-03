@@ -1,5 +1,7 @@
 package com.pluralsight.model;
 
+import com.pluralsight.App;
+
 import java.math.*;
 import java.util.*;
 
@@ -60,13 +62,13 @@ public class Sandwich extends MenuItem{
         if (!fillingsList.isEmpty()) {
 
             fillingNames.append(getBread().inclusionsName);
-            if (bread.isToasted()) fillingNames.append(" toasted bread\n");
-            else fillingNames.append(" bread\n");
+            if (bread.isToasted()) fillingNames.append(App.offsetWhiteSpace(26,new String[]{""," toasted bread\n"}));
+            else fillingNames.append(App.offsetWhiteSpace(26,new String[]{""," bread\n"}));
 
             for (Filling filling : fillingsList) {
-                fillingNames.append("         ").append(filling.getCount()).append(" ").append(filling.getName()).append("\n");
+                fillingNames.append(App.offsetWhiteSpace(26,new String[]{"",filling.getCount()+" "+filling.getName()+"\n"}));
             }
         }
-        return "sandwich:         $" + getPrice() + "\n" + fillingNames;
+        return App.offsetWhiteSpace(26, new String[]{"sandwich:","$" + getPrice() + "\n"}) + fillingNames;
     }
 }

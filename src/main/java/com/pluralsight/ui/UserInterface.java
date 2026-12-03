@@ -56,7 +56,8 @@ public class UserInterface {
     }
 
     private static void runCheckOut() {
-        String[] actionTitleList = {"tip request", "receipt", "new order"};
+        boolean wantReceipt = false;
+        String[] actionTitleList = {"tip request", "confirm", "receipt", "new order"};
         String[] actionList = {
                 """
 
@@ -65,6 +66,13 @@ public class UserInterface {
                 
                 answer command
                 here ->(Y/N):""" + " ",
+                """
+                
+                would you like to confirm the order
+                
+                
+                answer command
+                here ->(Y/N):""",
                 """
                 
                 would you like to see your receipt?
@@ -93,19 +101,26 @@ public class UserInterface {
             command = inputToCorrectInput(actionList[i], new String[]{"y", "n"});
 
             switch (actionTitleList[i]) {
+                case "confirm" -> {if (command.equals("n")) {i += 1;}}
                 case "receipt" -> {if (command.equals("y")) {System.out.println(order.toOrderRecite());}}
                 case "tip request" -> {
                     if (command.equals("y")) {
+                        wantReceipt = true;
                         Order.setTip(new BigDecimal(String.valueOf(promptToInt("enter tip amount here ->: "))));
                     }
                 }
                 case "new order" -> {if (command.equals("y")) {aBoolean = true;}}
             }
+            if (actionTitleList[i].equals("new order")){
+                break;
+            }
         }
-        command = inputToCorrectInput(actionList[3], new String[]{"y", "n"});
-        if (command.equals("y")) {
-            ReceiptWriter.addToReceipts(order.toOrderRecite());
-            ReceiptWriter.exportReceipt(true);
+        if (wantReceipt) {
+            command = inputToCorrectInput(actionList[3], new String[]{"y", "n"});
+            if (command.equals("y")) {
+                ReceiptWriter.addToReceipts(order.toOrderRecite());
+                ReceiptWriter.exportReceipt(true);
+            }
         }
         if (aBoolean) {
             order = new Order();

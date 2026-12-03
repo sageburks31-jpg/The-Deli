@@ -1,5 +1,6 @@
 package com.pluralsight.data;
 
+import com.pluralsight.App;
 import com.pluralsight.model.*;
 
 import java.math.BigDecimal;
@@ -50,17 +51,19 @@ public class Order {
         if (!drinks.isEmpty()) {
             s.append("Drinks\n");
             for (Drink drink : drinks) {
-                s.append(drink.getSize()).append(" ").append(drink.getFlavor()).append(": $").append(drink.getPrice()).append("\n");
+                s.append(App.offsetWhiteSpace(26, new String[]{drink.getSize()+" "+drink.getFlavor()+":","$"+drink.getPrice()}));
+                s.append("\n");
             }
         }
         if (!chips.isEmpty()) {
             s.append("\nChips\n");
             for (Chips chip : chips) {
-                s.append(chip.getSize()).append(" ").append(chip.getType()).append(": $").append(chip.getPrice()).append("\n");
+                s.append(App.offsetWhiteSpace(26,new String[]{chip.getSize()+" "+chip.getType()+":","$" + chip.getPrice()}));
+                s.append("\n");
             }
         }
         if (!Objects.equals(tip, BigDecimal.ZERO)) {
-            s.append("\nTips\nTip: $").append(tip);
+            s.append("\nTips\n").append(App.offsetWhiteSpace(26, new String[]{"tip", tip + ""}));
         }
         s.append("\nTotal Price: ").append("$").append(getTotalPrice());
         return s.toString();
