@@ -14,7 +14,6 @@ public abstract class MenuItem {
     public BigDecimal getSmallPrice() {
         return smallPrice;
     }
-
     public void setSmallPrice(BigDecimal smallPrice) {
         this.smallPrice = smallPrice;
     }
@@ -22,7 +21,6 @@ public abstract class MenuItem {
     public BigDecimal getMediumPrice() {
         return mediumPrice;
     }
-
     public void setMediumPrice(BigDecimal mediumPrice) {
         this.mediumPrice = mediumPrice;
     }
@@ -30,10 +28,11 @@ public abstract class MenuItem {
     public BigDecimal getLargePrice() {
         return largePrice;
     }
-
     public void setLargePrice(BigDecimal largePrice) {
         this.largePrice = largePrice;
     }
 
-
+    public String toRowPrices() {
+        return String.valueOf(getLargePrice().add(getMediumPrice()).add(getSmallPrice()));
+    }
 }

@@ -3,9 +3,9 @@ package com.pluralsight.model;
 import java.math.BigDecimal;
 
 public class Filling {
-    private String name = "";
-    private int size = 0;
-    private int count = 1;
+    private final String name;
+    private final int size;
+    private int count;
 
     //base prices
     private BigDecimal smallPrice = new BigDecimal("0");
@@ -17,7 +17,6 @@ public class Filling {
     private BigDecimal extraMediumPrice = new BigDecimal("0");
     private BigDecimal extraLargePrice = new BigDecimal("0");
 
-    public Filling() {}
     public Filling(String name, int count) {
         this.name = name;
         this.count = count;
@@ -30,9 +29,6 @@ public class Filling {
 
     public void addCount() {
         count += 1;
-    }
-    public void minusCount() {
-        count -= 1;
     }
     public int getCount() {
         return count;

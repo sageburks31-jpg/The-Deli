@@ -1,7 +1,6 @@
 package com.pluralsight.model;
 
 import com.pluralsight.App;
-
 import java.math.*;
 import java.util.*;
 
@@ -9,12 +8,8 @@ public class Sandwich extends MenuItem{
 
     private int size = 4;
     private Bread bread = new Bread();
-    private ArrayList<Filling> fillingsList = new ArrayList<>();
+    private final ArrayList<Filling> fillingsList = new ArrayList<>();
 
-    public Sandwich(int size, ArrayList<Filling> fillingsList) {
-        this.size = size;
-        this.fillingsList = fillingsList;
-    }
     public Sandwich() {}
 
     public BigDecimal getPrice() {
@@ -22,12 +17,6 @@ public class Sandwich extends MenuItem{
         return fillingTotalPrice.add(bread.getPrice());
     }
 
-    public ArrayList<Filling> getFillingsList() {
-        return fillingsList;
-    }
-    public void setFillingsList(ArrayList<Filling> fillingsList) {
-        this.fillingsList = fillingsList;
-    }
     public void addToFillings(Filling filling) {
         boolean fillingIsDoubled = false;
         for (int i = 0; i <= fillingsList.size()-1; i++) {
@@ -60,15 +49,15 @@ public class Sandwich extends MenuItem{
     public String toResite(){
         StringBuilder fillingNames = new  StringBuilder("\n");
         if (!fillingsList.isEmpty()) {
+            fillingNames.append(App.offsetWhiteSpace(25,new String[]{"\n" + size + " size", bread.getPrice() + "\n"}));
 
-            fillingNames.append(getBread().inclusionsName);
-            if (bread.isToasted()) fillingNames.append(App.offsetWhiteSpace(26,new String[]{""," toasted bread\n"}));
-            else fillingNames.append(App.offsetWhiteSpace(26,new String[]{""," bread\n"}));
+            if (bread.isToasted()) fillingNames.append(App.offsetWhiteSpace(25,new String[]{"",getBread().inclusionsName+" toasted bread\n"}));
+            else fillingNames.append(App.offsetWhiteSpace(25,new String[]{"",getBread().inclusionsName+" bread\n"}));
 
             for (Filling filling : fillingsList) {
-                fillingNames.append(App.offsetWhiteSpace(26,new String[]{"",filling.getCount()+" "+filling.getName()+"\n"}));
+                fillingNames.append(App.offsetWhiteSpace(24,new String[]{" "+filling.getCount()+" "+filling.getName(),filling.getPrice()+"\n"}));
             }
         }
-        return App.offsetWhiteSpace(26, new String[]{"sandwich:","$" + getPrice() + "\n"}) + fillingNames;
+        return App.offsetWhiteSpace(25, new String[]{" sandwich:","$" + getPrice()}) + fillingNames;
     }
 }

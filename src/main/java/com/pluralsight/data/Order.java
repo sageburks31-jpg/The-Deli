@@ -41,31 +41,32 @@ public class Order {
     }
 
     public String toOrderRecite() {
-        StringBuilder s = new StringBuilder(" ----- Order Receipt -----\n\n");
+        StringBuilder s = new StringBuilder("*----- Order Receipt -----*\n\n");
         if (!sandWishes.isEmpty()) {
-            s.append("Sandwiches\n");
+            s.append(" Sandwiches\n");
             for (Sandwich sandWish : sandWishes) {
                 s.append(sandWish.toResite()).append("\n");
             }
         }
         if (!drinks.isEmpty()) {
-            s.append("Drinks\n");
+            s.append(" Drinks\n");
             for (Drink drink : drinks) {
-                s.append(App.offsetWhiteSpace(26, new String[]{drink.getSize()+" "+drink.getFlavor()+":","$"+drink.getPrice()}));
+                s.append(App.offsetWhiteSpace(25, new String[]{" "+drink.getSize()+" "+drink.getFlavor()+":","$"+drink.getPrice()}));
                 s.append("\n");
             }
         }
         if (!chips.isEmpty()) {
-            s.append("\nChips\n");
+            s.append("\n Chips\n");
             for (Chips chip : chips) {
-                s.append(App.offsetWhiteSpace(26,new String[]{chip.getSize()+" "+chip.getType()+":","$" + chip.getPrice()}));
+                s.append(App.offsetWhiteSpace(25,new String[]{" "+chip.getSize()+" "+chip.getType()+":","$" + chip.getPrice()}));
                 s.append("\n");
             }
         }
         if (!Objects.equals(tip, BigDecimal.ZERO)) {
-            s.append("\nTips\n").append(App.offsetWhiteSpace(26, new String[]{"tip", tip + ""}));
+            s.append("\n Tips\n").append(App.offsetWhiteSpace(25, new String[]{" tip", "$" + tip + "\n"}));
         }
-        s.append("\nTotal Price: ").append("$").append(getTotalPrice());
+        s.append(App.offsetWhiteSpace(25,new String[]{" Total Price:","$"+getTotalPrice()}));
+        s.append("\n\n*-------------------------*");
         return s.toString();
     }
 }

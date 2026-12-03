@@ -101,8 +101,8 @@ public class UserInterface {
             command = inputToCorrectInput(actionList[i], new String[]{"y", "n"});
 
             switch (actionTitleList[i]) {
-                case "confirm" -> {if (command.equals("n")) {i += 1;}}
-                case "receipt" -> {if (command.equals("y")) {System.out.println(order.toOrderRecite());}}
+                case "confirm" -> {if (command.equals("n")) {i += 2;}}
+                case "receipt" -> {if (command.equals("y")) {System.out.println(order.toOrderRecite()); wantReceipt = true;}}
                 case "tip request" -> {
                     if (command.equals("y")) {
                         wantReceipt = true;
@@ -111,20 +111,18 @@ public class UserInterface {
                 }
                 case "new order" -> {if (command.equals("y")) {aBoolean = true;}}
             }
-            if (actionTitleList[i].equals("new order")){
+            if (actionTitleList[i].equals("new order")) {
                 break;
             }
         }
         if (wantReceipt) {
-            command = inputToCorrectInput(actionList[3], new String[]{"y", "n"});
+            command = inputToCorrectInput(actionList[4], new String[]{"y", "n"});
             if (command.equals("y")) {
                 ReceiptWriter.addToReceipts(order.toOrderRecite());
                 ReceiptWriter.exportReceipt(true);
             }
         }
-        if (aBoolean) {
-            order = new Order();
-        }
+        order = new Order();
     }
 
     private static void runDrinkOrder() {
@@ -132,6 +130,7 @@ public class UserInterface {
         Drink drink = new Drink();
 
         for (int a = 0; a < actionList.length; a++) {
+            if (a<0) a=0;
             switch (actionList[a]) {
                 case "size" -> {
                     String output = inputToCorrectInput("""
@@ -141,7 +140,7 @@ public class UserInterface {
                             1). small
                             2). medium
                             3). large
-                            0). cancel and go back to previous line
+                            0). cancel drink and return to main menu
                             
                             answer command here ->:"""+" ", new String[]{"1","2","3","0"});
 
@@ -149,7 +148,7 @@ public class UserInterface {
                     case "1" -> drink.setSize(1);
                     case "2" -> drink.setSize(2);
                     case "3" -> drink.setSize(3);
-                    case "0" -> a -= 2;
+                    case "0" -> a = actionList.length;
                     }
                 }
                 case "flavor" -> {
@@ -184,7 +183,10 @@ public class UserInterface {
                             here ->:"""+" ", new String[]{"1","2","n","y"});
 
                     order.addToMenuItems(drink);
-                    if (output.equals("1") || output.equals("y")) {a = -1; drink = new Drink();}
+                    if (output.equals("1") || output.equals("y")) {
+                        a = -1;
+                        drink = new Drink();
+                    }
                 }
             }
         }
@@ -204,7 +206,7 @@ public class UserInterface {
                             1). small
                             2). medium
                             3). large
-                            0). cancel
+                            0). cancel chips and return to main menu
                             
                             answer command here ->:"""+" ", new String[]{"1","2","3","0"});
                     switch (output) {
@@ -222,7 +224,7 @@ public class UserInterface {
                             1). lays
                             2). Cheetos
                             3). Doritos
-                            0). cancel
+                            0). cancel back to previous line
                             
                             answer command here ->:"""+" ", new String[]{"1","2","3","0"});
                     switch (output) {
@@ -276,7 +278,7 @@ public class UserInterface {
                             S). small 4
                             R). Regular 8
                             L). large 12
-                            0). return to main menu
+                            0). cancel and return to main menu
                             
                             answer here ->:""" + " ", correctInputs);
                     switch (input) {
@@ -296,8 +298,7 @@ public class UserInterface {
                             2). wheat bread
                             3). rye bread
                             4). wrap bread
-                            5). to go back to the previous line
-                            0). return to main menu
+                            0). cancel and go back to the previous line
                             
                             answer here ->:""" + " ", correctInputs);
                     switch (input) {
@@ -305,8 +306,7 @@ public class UserInterface {
                         case "2" -> bread.setInclusionsName("wheat");
                         case "3" -> bread.setInclusionsName("rye");
                         case "4" -> bread.setInclusionsName("wrap");
-                        case "5" -> i -= 2;
-                        case "0" -> i = actionList.length;
+                        case "0" -> i -= 2;
                     }
 
                     correctInputs = new String[]{"y", "n", "0"};
@@ -316,14 +316,16 @@ public class UserInterface {
                             
                             Y). yes
                             N). no
-                            0) return to main menu
+                            0) cancel and go back to the previous line
                             
                             answer here ->:""" + " ", correctInputs);
-                    if (input.equals("y")) {
-                        bread.setToasted(true);
+
+                    if (input.equals("y")) {bread.setToasted(true);}
+                    else if (input.equals("0")) {i -= 1;}
+                    if (!input.equals("0")) {
+                        bread.setSize(Integer.parseInt(sandWich.getSize()));
+                        sandWich.setBread(bread);
                     }
-                    bread.setSize(Integer.parseInt(sandWich.getSize()));
-                    sandWich.setBread(bread);
                 }
 
                 case "filling" -> {
