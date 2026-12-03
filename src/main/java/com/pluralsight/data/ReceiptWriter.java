@@ -7,16 +7,14 @@ import java.time.*;
 
 public class ReceiptWriter {
     static ArrayList<String> receiptStrings = new ArrayList<>();
-    static int receiptCountOffset = 0;
 
     public static void exportReceipt(boolean append) {
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HH:mm:ss");
 
         String nameReceipt = now.format(formatter)+".txt";
-        if (append) nameReceipt += (receiptStrings.size() - 1) + receiptCountOffset;
         try {
-            FileWriter fileWriter = new FileWriter(nameReceipt, append);
+            FileWriter fileWriter = new FileWriter("receipts/"+nameReceipt, append);
             BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
             bufferedWriter.append(receiptStrings.get(receiptStrings.size()-1));
 

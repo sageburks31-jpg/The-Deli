@@ -105,7 +105,8 @@ public class UserInterface {
                 case "receipt" -> {
                     if (command.equals("y")) {System.out.println(order.toOrderRecite());
                         wantReceipt = true;}
-                    command = inputToCorrectInput("press ENTER to continue", new String[]{"\n"});
+                    System.out.print("press ENTER to continue");
+                    scanner.nextLine();
                 }
                 case "tip request" -> {
                     if (command.equals("y")) {
@@ -326,7 +327,7 @@ public class UserInterface {
                     if (input.equals("y")) {bread.setToasted(true);}
                     else if (input.equals("0")) {i -= 1;}
                     if (!input.equals("0")) {
-                        bread.setSize(Integer.parseInt(sandWich.getSize()));
+                        bread.setSize(sandWich.getIntSize());
                         sandWich.setBread(bread);
                     }
                 }

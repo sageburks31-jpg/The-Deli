@@ -32,6 +32,9 @@ public class Sandwich extends MenuItem{
         }
     }
 
+    public int getIntSize() {
+        return size;
+    }
     public String getSize() {
         return switch (String.valueOf(size)){
             case "4" -> "small";
@@ -57,7 +60,7 @@ public class Sandwich extends MenuItem{
             if (bread.isToasted()) fillingNames.append(App.offsetWhiteSpace(25,new String[]{"",getBread().inclusionsName+" toasted bread\n"}));
             else fillingNames.append(App.offsetWhiteSpace(25,new String[]{"",getBread().inclusionsName+" bread\n"}));
 
-            fillingNames.append(App.offsetWhiteSpace(24,new String[]{"\n " + getSize() + " size", bread.getPrice() + "\n"}));
+            fillingNames.append(App.offsetWhiteSpace(24,new String[]{" " + getSize() + " size", bread.getPrice() + "\n"}));
             for (Filling filling : fillingsList) {
                 fillingNames.append(App.offsetWhiteSpace(24,new String[]{" "+filling.getCount()+" "+filling.getName(),filling.getPrice()+"\n"}));
             }
