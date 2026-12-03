@@ -33,7 +33,12 @@ public class Sandwich extends MenuItem{
     }
 
     public String getSize() {
-        return size+"";
+        return switch (String.valueOf(size)){
+            case "4" -> "small";
+            case "8" -> "medium";
+            case "12" -> "large";
+            default -> throw new IllegalStateException("Unexpected value: " + bread.getPrice());
+        };
     }
     public void setSize(int size) {
         this.size = size;
@@ -49,15 +54,14 @@ public class Sandwich extends MenuItem{
     public String toResite(){
         StringBuilder fillingNames = new  StringBuilder("\n");
         if (!fillingsList.isEmpty()) {
-            fillingNames.append(App.offsetWhiteSpace(25,new String[]{"\n" + size + " size", bread.getPrice() + "\n"}));
-
             if (bread.isToasted()) fillingNames.append(App.offsetWhiteSpace(25,new String[]{"",getBread().inclusionsName+" toasted bread\n"}));
             else fillingNames.append(App.offsetWhiteSpace(25,new String[]{"",getBread().inclusionsName+" bread\n"}));
 
+            fillingNames.append(App.offsetWhiteSpace(24,new String[]{"\n " + getSize() + " size", bread.getPrice() + "\n"}));
             for (Filling filling : fillingsList) {
                 fillingNames.append(App.offsetWhiteSpace(24,new String[]{" "+filling.getCount()+" "+filling.getName(),filling.getPrice()+"\n"}));
             }
         }
-        return App.offsetWhiteSpace(25, new String[]{" sandwich:","$" + getPrice()}) + fillingNames;
+        return App.offsetWhiteSpace(24, new String[]{" sandwich:","$" + getPrice()}) + fillingNames;
     }
 }

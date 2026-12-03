@@ -2,7 +2,6 @@ package com.pluralsight.ui;
 
 import com.pluralsight.data.*;
 import com.pluralsight.model.*;
-
 import java.math.BigDecimal;
 import java.util.Scanner;
 
@@ -32,6 +31,7 @@ public class UserInterface {
     }
 
     private static void runOrderItemMenu() {
+        order = new Order();
         do {
             String input = inputToCorrectInput("""
                             
@@ -102,14 +102,18 @@ public class UserInterface {
 
             switch (actionTitleList[i]) {
                 case "confirm" -> {if (command.equals("n")) {i += 2;}}
-                case "receipt" -> {if (command.equals("y")) {System.out.println(order.toOrderRecite()); wantReceipt = true;}}
+                case "receipt" -> {
+                    if (command.equals("y")) {System.out.println(order.toOrderRecite());
+                        wantReceipt = true;}
+                    command = inputToCorrectInput("press ENTER to continue", new String[]{"\n"});
+                }
                 case "tip request" -> {
                     if (command.equals("y")) {
                         wantReceipt = true;
                         Order.setTip(new BigDecimal(String.valueOf(promptToInt("enter tip amount here ->: "))));
                     }
                 }
-                case "new order" -> {if (command.equals("y")) {aBoolean = true;}}
+                case "new order" -> {if (command.equals("n")) {aBoolean = false;}}
             }
             if (actionTitleList[i].equals("new order")) {
                 break;
@@ -122,7 +126,6 @@ public class UserInterface {
                 ReceiptWriter.exportReceipt(true);
             }
         }
-        order = new Order();
     }
 
     private static void runDrinkOrder() {

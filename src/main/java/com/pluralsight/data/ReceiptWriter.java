@@ -1,15 +1,19 @@
 package com.pluralsight.data;
 
 import java.io.*;
+import java.time.format.*;
 import java.util.*;
+import java.time.*;
 
 public class ReceiptWriter {
     static ArrayList<String> receiptStrings = new ArrayList<>();
-    static String receiptName = "Receipts/Receipt";
     static int receiptCountOffset = 0;
 
     public static void exportReceipt(boolean append) {
-        String nameReceipt = receiptName;
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HH:mm:ss");
+
+        String nameReceipt = now.format(formatter)+".txt";
         if (append) nameReceipt += (receiptStrings.size() - 1) + receiptCountOffset;
         try {
             FileWriter fileWriter = new FileWriter(nameReceipt, append);
@@ -23,14 +27,6 @@ public class ReceiptWriter {
 
     public static void print(String text){
         System.out.println(text);
-    }
-
-    public static void countSaveReceipts() {
-        File dir = new File("Receipts");
-        File[] receiptList = dir.listFiles();
-
-        assert receiptList != null;
-        receiptCountOffset = receiptList.length + 1;
     }
 
     public static void addToReceipts(String receipt) {

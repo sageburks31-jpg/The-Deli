@@ -4,7 +4,6 @@ package com.pluralsight;
 import com.pluralsight.data.*;
 import com.pluralsight.model.*;
 import com.pluralsight.ui.*;
-
 import java.math.BigDecimal;
 
 public class App {
@@ -24,7 +23,6 @@ public class App {
             }
         };
         anInt = Integer.parseInt(menuItem.toRowPrices());
-        ReceiptWriter.countSaveReceipts();
         UserInterface.runMainMenu();
         System.out.print("""
                 
