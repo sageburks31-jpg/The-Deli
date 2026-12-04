@@ -4,7 +4,6 @@ import java.math.*;
 
 public class Meat extends Filling {
 
-    //public Meat() {setPrices();}
     public Meat(String name, int count) {
         super(name, count);
         setPrices();

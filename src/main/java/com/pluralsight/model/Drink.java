@@ -5,7 +5,6 @@ import java.math.*;
 public class Drink extends MenuItem {
     int size = 0;
     String flavor;
-    BigDecimal basePrice;
 
     public Drink() {setPrices();}
 
@@ -32,13 +31,6 @@ public class Drink extends MenuItem {
         setSmallPrice(BigDecimal.valueOf(1));
         setMediumPrice(BigDecimal.valueOf(2));
         setLargePrice(BigDecimal.valueOf(3));
-    }
-
-    public String toRow(){
-        return String.format("size: %s | flavor: %s | price: $%s",
-                size,
-                flavor,
-                basePrice);
     }
 
     @Override

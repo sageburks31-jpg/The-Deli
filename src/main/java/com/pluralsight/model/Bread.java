@@ -3,7 +3,6 @@ package com.pluralsight.model;
 import java.math.*;
 
 public class Bread {
-    //String name;
     String inclusionsName;
     boolean toasted = false;
     int size;
