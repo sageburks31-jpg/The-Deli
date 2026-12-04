@@ -54,7 +54,6 @@ public class UserInterface {
         isOrderOpen = true;
     }
     private static void runCheckOut() {
-        boolean wantReceipt = false;
         String[] actionTitleList = {"tip request", "confirm", "receipt", "new order"};
         String[] actionList = {
                 """
@@ -101,14 +100,12 @@ public class UserInterface {
             switch (actionTitleList[i]) {
                 case "confirm" -> {if (command.equals("n")) {i += 2;}}
                 case "receipt" -> {
-                    if (command.equals("y")) {System.out.println(order.toOrderRecite());
-                        wantReceipt = true;}
+                    if (command.equals("y")) {System.out.println(order.toOrderRecite());}
                     System.out.print("press ENTER to continue");
                     scanner.nextLine();
                 }
                 case "tip request" -> {
                     if (command.equals("y")) {
-                        wantReceipt = true;
                         Order.setTip(new BigDecimal(String.valueOf(promptToInt("enter tip amount here ->: "))));
                     }
                 }
@@ -119,13 +116,13 @@ public class UserInterface {
                 break;
             }
         }
-        if (wantReceipt) {
-            command = inputToCorrectInput(actionList[4], new String[]{"y", "n"});
-            if (command.equals("y")) {
-                ReceiptWriter.addToReceipts(order.toOrderRecite());
-                ReceiptWriter.exportReceipt(true);
-            }
+
+        command = inputToCorrectInput(actionList[4], new String[]{"y", "n"});
+        if (command.equals("y")) {
+            ReceiptWriter.addToReceipts(order.toOrderRecite());
+            ReceiptWriter.exportReceipt(true);
         }
+
     }
 
     private static void runDrinkOrder() {
