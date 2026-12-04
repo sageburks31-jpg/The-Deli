@@ -326,6 +326,9 @@ public class UserInterface {
                                 case "y","1" -> sauce.setOnSide(true);
                                 case "0" -> i -= 1;
                             }
+                            if (!input.equals("0")) {
+                                sandWich.addToFillings(sauce);
+                            }
                         }
                         case "0" -> i -= 2;
                     }
@@ -496,7 +499,7 @@ public class UserInterface {
                 
                 enter command here -> (Y/N):"""+" ",new String[]{"y"});
                     if (simpleInput) {
-                        i = -1;
+                        i = 1;
                     }
                 }
             }

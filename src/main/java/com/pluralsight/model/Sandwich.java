@@ -68,6 +68,7 @@ public class Sandwich extends MenuItem{
                     Sauce sauce = (Sauce) filling;
                     if (sauce.isOnSide()) {
                         hasSide = true;
+                        System.out.println("side");
                         break;
                     }
                 }
@@ -79,18 +80,18 @@ public class Sandwich extends MenuItem{
                 } else {
                     Sauce sauce = (Sauce) filling;
                     if (!sauce.isOnSide()) {
-                        fillingNames.append(App.offsetWhiteSpace(24, new String[]{" " + filling.getCount() + " " + filling.getName(), "\n"}));
+                        fillingNames.append(App.offsetWhiteSpace(24, new String[]{"  ", filling.getName() + "\n"}));
                     }
                 }
             }
 
             if (hasSide) {
-                fillingNames.append("Sauces on the side\n");
+                fillingNames.append(" Sauces on the side\n");
                 for (Filling filling : fillingsList) {
                     if (filling.getClass().getSimpleName().equals("Sauce")) {
                         Sauce sauce = (Sauce) filling;
                         if (sauce.isOnSide()) {
-                            fillingNames.append(App.offsetWhiteSpace(24, new String[]{" " + filling.getCount() + " " + filling.getName(), "\n"}));
+                            fillingNames.append(App.offsetWhiteSpace(24, new String[]{"  ", filling.getName() + "\n"}));
                         }
                     }
                 }
