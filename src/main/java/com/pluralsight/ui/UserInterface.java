@@ -265,7 +265,7 @@ public class UserInterface {
         String[] correctInputs;
 
         boolean simpleInput;
-        String[] actionList = {"size", "bread", "filling", "loop", "new sandwich"};
+        String[] actionList = {"size", "bread", "filling", "sauces", "loop", "new sandwich"};
 
         Sandwich sandWich = new Sandwich();
         Bread bread;
@@ -274,6 +274,62 @@ public class UserInterface {
         for (int i = 0; i < actionList.length; i++) {
             if (i < 0) i = 0;
             switch(actionList[i]) {
+                case "sauces" -> {
+                    correctInputs = new String[] {"y", "n", "1", "2", "0"};
+                    input = inputToCorrectInput("""
+                            
+                            would you like any sauces with your sandwich?
+                            
+                            1). YES
+                            2). NO
+                            0). cancel and go back to the previous line
+                            
+                            answer here ->:""" + " ", correctInputs);
+                    switch (input) {
+                        case "y", "1" -> {
+                            input = String.valueOf(promptToIntRange("""
+                            
+                            would you like any sauces with your sandwich?
+                            
+                            1). mayo
+                            2). mustard
+                            3). ketchup
+                            4). Italian
+                            5). thousand island
+                            6). vinaigrette
+                            0). cancel and go back to the previous line
+                            
+                            answer here ->:""" + " ", new int[]{-1,7}));
+                            Sauce sauce = new Sauce();
+                            switch (input) {
+                                case "1" -> sauce = new Sauce("mayo",1);
+                                case "2" -> sauce = new Sauce("mustard",1);
+                                case "3" -> sauce = new Sauce("ketchup",1);
+                                case "4" -> sauce = new Sauce("Italian",1);
+                                case "5" -> sauce = new Sauce("thousand island",1);
+                                case "6" -> sauce = new Sauce("vinaigrette",1);
+                                case "0" -> i -= 1;
+                            }
+                            if (!input.equals("0")) {
+                                correctInputs = new String[] {"y", "n", "1", "2", "0"};
+                                input = inputToCorrectInput("""
+                            
+                                would you like the sauce on the side?
+                                
+                                1). YES
+                                2). NO
+                                0). cancel and go back to the previous line
+                                
+                                answer here ->:""" + " ", correctInputs);
+                            }
+                            switch (input) {
+                                case "y","1" -> sauce.setOnSide(true);
+                                case "0" -> i -= 1;
+                            }
+                        }
+                        case "0" -> i -= 2;
+                    }
+                }
                 case "size" -> {
                     correctInputs = new String[] {"s", "r", "l", "0"};
                     input = inputToCorrectInput("""
@@ -332,7 +388,6 @@ public class UserInterface {
                         sandWich.setBread(bread);
                     }
                 }
-
                 case "filling" -> {
                     for (int j = 0; j < 2; j++) {
                         correctInputs = new String[]{"m", "c", "s", "0"};
