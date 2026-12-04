@@ -50,20 +50,28 @@ public class Order {
         if (!sandWishes.isEmpty()) {
             s.append("\n Sandwiches\n");
             for (Sandwich sandWish : sandWishes) {
-                s.append(sandWish.toResite()).append("\n");
+                s.append(sandWish.toResite(haveReceiptEnds)).append("\n");
             }
         }
         if (!drinks.isEmpty()) {
             s.append(" Drinks\n");
             for (Drink drink : drinks) {
-                s.append(App.offsetWhiteSpace(25, new String[]{" "+drink.getSize()+" "+drink.getFlavor()+":","$"+drink.getPrice()}));
+                if (haveReceiptEnds) {
+                    s.append(App.offsetWhiteSpace(25, new String[]{" " + drink.getSize() + " " + drink.getFlavor() + ":", "$" + drink.getPrice()}));
+                }else {
+                    s.append(App.offsetWhiteSpace(25, new String[]{" " + drink.getSize() + " " + drink.getFlavor(), " "}));
+                }
                 s.append("\n");
             }
         }
         if (!chips.isEmpty()) {
             s.append("\n Chips\n");
             for (Chips chip : chips) {
-                s.append(App.offsetWhiteSpace(25,new String[]{" "+chip.getSize()+" "+chip.getType()+":","$" + chip.getPrice()}));
+                if (haveReceiptEnds) {
+                    s.append(App.offsetWhiteSpace(25, new String[]{" " + chip.getSize() + " " + chip.getType() + ":", "$" + chip.getPrice()}));
+                } else {
+                    s.append(App.offsetWhiteSpace(25, new String[]{" " + chip.getSize(), chip.getType()}));
+                }
                 s.append("\n");
             }
         }

@@ -54,12 +54,13 @@ public class Sandwich extends MenuItem{
         this.bread = bread;
     }
 
-    public String toResite(){
+    public String toResite(boolean havePrice){
         StringBuilder fillingNames = new  StringBuilder("\n");
         if (!fillingsList.isEmpty()) {
             boolean hasSide = false;
-            if (bread.isToasted()) fillingNames.append(App.offsetWhiteSpace(25,new String[]{"",getBread().inclusionsName+" toasted bread\n"}));
-            else fillingNames.append(App.offsetWhiteSpace(25,new String[]{"",getBread().inclusionsName+" bread\n"}));
+
+            if (bread.isToasted()) fillingNames.append(App.offsetWhiteSpace(25, new String[]{"", getBread().inclusionsName + " toasted bread\n"}));
+            else fillingNames.append(App.offsetWhiteSpace(25, new String[]{"", getBread().inclusionsName + " bread\n"}));
 
             fillingNames.append(App.offsetWhiteSpace(24,new String[]{" " + getSize() + " size", bread.getPrice() + "\n"}));
 
@@ -68,15 +69,14 @@ public class Sandwich extends MenuItem{
                     Sauce sauce = (Sauce) filling;
                     if (sauce.isOnSide()) {
                         hasSide = true;
-                        System.out.println("side");
                         break;
                     }
                 }
             }
-
             for (Filling filling : fillingsList) {
                 if (!filling.getClass().getSimpleName().equals("Sauce")) {
-                    fillingNames.append(App.offsetWhiteSpace(24, new String[]{" " + filling.getCount() + " " + filling.getName(), filling.getPrice() + "\n"}));
+                    if (havePrice) fillingNames.append(App.offsetWhiteSpace(24, new String[]{" " + filling.getCount() + " " + filling.getName(), filling.getPrice() + "\n"}));
+                    else fillingNames.append(App.offsetWhiteSpace(24, new String[]{" " + filling.getCount() + " " + filling.getName(), "\n"}));
                 } else {
                     Sauce sauce = (Sauce) filling;
                     if (!sauce.isOnSide()) {
@@ -84,7 +84,6 @@ public class Sandwich extends MenuItem{
                     }
                 }
             }
-
             if (hasSide) {
                 fillingNames.append(" Sauces on the side\n");
                 for (Filling filling : fillingsList) {
@@ -97,6 +96,10 @@ public class Sandwich extends MenuItem{
                 }
             }
         }
-        return App.offsetWhiteSpace(24, new String[]{" sandwich:","$" + getPrice()}) + fillingNames;
+        if (havePrice) {
+            return App.offsetWhiteSpace(24, new String[]{" sandwich:", "$" + getPrice()}) + fillingNames;
+        } else  {
+            return "" + fillingNames;
+        }
     }
 }
