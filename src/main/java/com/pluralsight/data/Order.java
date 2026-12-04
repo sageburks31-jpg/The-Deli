@@ -42,10 +42,13 @@ public class Order {
         return totalPrice.add(tip);
     }
 
-    public String toOrderRecite() {
-        StringBuilder s = new StringBuilder("*----- Order Receipt -----*\n\n");
+    public String toOrderRecite(boolean haveReceiptEnds) {
+        StringBuilder s = new StringBuilder();
+        if (haveReceiptEnds) {
+            s.append("*----- Order Receipt -----*\n");
+        }
         if (!sandWishes.isEmpty()) {
-            s.append(" Sandwiches\n");
+            s.append("\n Sandwiches\n");
             for (Sandwich sandWish : sandWishes) {
                 s.append(sandWish.toResite()).append("\n");
             }
@@ -67,8 +70,10 @@ public class Order {
         if (!Objects.equals(tip, BigDecimal.ZERO)) {
             s.append("\n Tips\n").append(App.offsetWhiteSpace(25, new String[]{" tip", "$" + tip + "\n"}));
         }
-        s.append(App.offsetWhiteSpace(25,new String[]{" Total Price:","$"+getTotalPrice()}));
-        s.append("\n\n*-------------------------*");
+        s.append(App.offsetWhiteSpace(25,new String[]{" Total Price:","$"+getTotalPrice()+"\n"}));
+        if (haveReceiptEnds) {
+            s.append("\n*-------------------------*");
+        }
         return s.toString();
     }
 }

@@ -32,6 +32,7 @@ public class UserInterface {
     private static void runOrderItemMenu() {
         order = new Order();
         do {
+            System.out.print(order.toOrderRecite(false));
             String input = inputToCorrectInput("""
                             
                             what would you like to order?
@@ -106,7 +107,7 @@ public class UserInterface {
             switch (actionTitleList[i]) {
                 case "confirm" -> {if (command.equals("n")) {i += 2;}}
                 case "receipt" -> {
-                    if (command.equals("y")) {System.out.println(order.toOrderRecite());}
+                    if (command.equals("y")) {System.out.println(order.toOrderRecite(true));}
                     stallLine();
                 }
                 case "tip request" -> {
@@ -124,7 +125,7 @@ public class UserInterface {
 
         command = inputToCorrectInput(actionList[4], new String[]{"y", "n"});
         if (command.equals("y")) {
-            ReceiptWriter.addToReceipts(order.toOrderRecite());
+            ReceiptWriter.addToReceipts(order.toOrderRecite(true));
             ReceiptWriter.exportReceipt(true);
         }
 
