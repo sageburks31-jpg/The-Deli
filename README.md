@@ -19,7 +19,7 @@ updated diagram
 
 Method location:
 
-package - [ui](src/main/java/com/pluralsight/ui), class - [UserInterface.java](src/main/java/com/pluralsight/ui/UserInterface.java), lines - 452 to 467
+package - [ui](src/main/java/com/pluralsight/ui), class - [UserInterface.java](src/main/java/com/pluralsight/ui/UserInterface.java), lines - 473 to 487
 ```java
     private static String inputToCorrectInput(String prompt, String[] correctAnswers) {
         boolean isCorrect = false;

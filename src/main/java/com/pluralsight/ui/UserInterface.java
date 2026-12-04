@@ -3,13 +3,13 @@ package com.pluralsight.ui;
 import com.pluralsight.data.*;
 import com.pluralsight.model.*;
 import java.math.BigDecimal;
-import java.util.Scanner;
+import java.util.*;
 
 public class UserInterface {
 
     static Scanner scanner = new Scanner(System.in);
     static boolean isOrderOpen = true;
-    static Order order = new Order();
+    static Order order;
 
     public static void runMainMenu(){
         int input;
@@ -47,7 +47,13 @@ public class UserInterface {
                 case "1" -> runCustomSandwichOrder();
                 case "2" -> runDrinkOrder();
                 case "3" -> runChipOrder();
-                case "4" -> runCheckOut();
+                case "4" -> {
+                    if (!order.getMenuItems().isEmpty()) {runCheckOut();}
+                    else {
+                        System.out.print("empty order found cannot processed\n");
+                        stallLine();
+                    }
+                }
                 case "0" -> isOrderOpen = false;
             }
         } while (isOrderOpen);
@@ -101,8 +107,7 @@ public class UserInterface {
                 case "confirm" -> {if (command.equals("n")) {i += 2;}}
                 case "receipt" -> {
                     if (command.equals("y")) {System.out.println(order.toOrderRecite());}
-                    System.out.print("press ENTER to continue");
-                    scanner.nextLine();
+                    stallLine();
                 }
                 case "tip request" -> {
                     if (command.equals("y")) {
@@ -123,6 +128,11 @@ public class UserInterface {
             ReceiptWriter.exportReceipt(true);
         }
 
+    }
+
+    private static void stallLine() {
+        System.out.print("press ENTER to continue");
+        scanner.nextLine();
     }
 
     private static void runDrinkOrder() {
@@ -255,7 +265,7 @@ public class UserInterface {
         String[] correctInputs;
 
         boolean simpleInput;
-        String[] actionList = {"size", "bread", "filling", "loop"};
+        String[] actionList = {"size", "bread", "filling", "loop", "new sandwich"};
 
         Sandwich sandWich = new Sandwich();
         Bread bread;
@@ -367,6 +377,7 @@ public class UserInterface {
                                         case 6 -> "bacon";
                                         default -> "";
                                     }, count);
+                                    meat.setSize(sandWich.getIntSize());
                                     sandWich.addToFillings(meat);
                                 }
                             }
@@ -397,6 +408,7 @@ public class UserInterface {
                                         case 4 -> "Swiss";
                                         default -> "";
                                     }, count);
+                                    cheese.setSize(sandWich.getIntSize());
                                     sandWich.addToFillings(cheese);
                                 }
                             }
@@ -409,8 +421,7 @@ public class UserInterface {
                         }
                     }
                 }
-
-                case "loop" -> {
+                case "new sandwich" -> {
                     simpleInput = inputToCorrectBoolean("""
                 
                 Would you like to add another sandwich in this order?
@@ -421,6 +432,16 @@ public class UserInterface {
                         i = -1;
                         sandWich = new Sandwich();
                         bread = new Bread();
+                    }
+                }
+                case "loop" -> {
+                    simpleInput = inputToCorrectBoolean("""
+                
+                Would you like to add more to your sandwich?
+                
+                enter command here -> (Y/N):"""+" ",new String[]{"y"});
+                    if (simpleInput) {
+                        i = -1;
                     }
                 }
             }

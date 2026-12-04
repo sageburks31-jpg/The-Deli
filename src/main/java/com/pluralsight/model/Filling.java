@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class Filling {
     private final String name;
-    private final int size;
+    private int size;
     private int count;
 
     //base prices
@@ -26,6 +26,8 @@ public class Filling {
     public String getName() {
         return name;
     }
+
+    public void setSize(int size) {this.size = size;}
 
     public void addCount() {
         count += 1;

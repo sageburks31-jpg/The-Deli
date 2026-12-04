@@ -18,6 +18,8 @@ public class Order {
         tip = BigDecimal.ZERO;
     }
 
+
+    public ArrayList<MenuItem> getMenuItems() {return menuItems;}
     public static void setTip(BigDecimal tip) {
         Order.tip = tip;
     }
