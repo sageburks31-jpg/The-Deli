@@ -10,7 +10,7 @@ public class ReceiptWriter {
 
     public static void exportReceipt(boolean append) {
         LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
         String nameReceipt = now.format(formatter)+".txt";
         try {
