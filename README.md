@@ -8,12 +8,13 @@
 4. After you confirmed and entered 1, it will prompt you on "what is your order?"
 5. after you're done filling your order and checkout, and if you confirm in check out that you want to save your receipt go to the 
 [receipts](receipts) file, it should end up there.
+
 ## Diagrams
 initial diagram
-![top_lvl_diagram.png](top_lvl_diagram.png)
+![top_lvl_diagram.png](images/top_lvl_diagram.png)
 
 updated diagram
-![Untitled-2026-11-17-0907.png](Untitled-2026-11-17-0907.png)
+![Untitled-2026-11-17-0907.png](images/Untitled-2026-11-17-0907.png)
 
 ## Interesting Code
 

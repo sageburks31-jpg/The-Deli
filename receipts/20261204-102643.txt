@@ -1,0 +1,27 @@
+*----- Order Receipt -----*
+
+ Sandwiches
+ sandwich:          $9.35
+      wheat toasted bread
+ small size          5.50
+ 3 steak              2.5
+ 2 provolone         1.35
+                   ketchup
+
+ sandwich:          $7.00
+               wrap bread
+ medium size         7.00
+ Sauces on the side
+                   mustard
+
+ Drinks
+ large cola:         $3.00
+
+ Chips
+ small Lays:         $1.50
+
+ Tips
+ tip                    $5
+ Total Price:       $25.85
+
+*-------------------------*

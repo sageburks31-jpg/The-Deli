@@ -445,10 +445,10 @@ public class UserInterface {
                                         
                                         what kind of cheese do you want?
                                         
-                                        1). American
+                                        1). american
                                         2). provolone
                                         3). cheddar
-                                        4). Swiss
+                                        4). swiss
                                         5). to go back to the previous line
                                         0). return to the main menu
                                         

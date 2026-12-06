@@ -78,8 +78,9 @@ public class Order {
         if (!Objects.equals(tip, BigDecimal.ZERO)) {
             s.append("\n Tips\n").append(App.offsetWhiteSpace(25, new String[]{" tip", "$" + tip + "\n"}));
         }
-        s.append(App.offsetWhiteSpace(25,new String[]{" Total Price:","$"+getTotalPrice()+"\n"}));
+
         if (haveReceiptEnds) {
+            s.append(App.offsetWhiteSpace(25,new String[]{" Total Price:","$"+getTotalPrice()+"\n"}));
             s.append("\n*-------------------------*");
         }
         return s.toString();
