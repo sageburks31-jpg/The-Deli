@@ -42,10 +42,8 @@ package - [ui](src/main/java/com/pluralsight/ui), class - [UserInterface.java](s
 ## ScreenShots
 
 ---
-<img alt="Screenshot 2026-12-03 at 7.16.49 PM.png" height="350" src="Screenshot%202026-12-03%20at%207.16.49%E2%80%AFPM.png" width="300"/>
-
+![Screenshot 2026-12-03 at 7.16.49 PM.png](images/Screenshot%202026-12-03%20at%207.16.49%E2%80%AFPM.png)
 ---
-<img alt="Screenshot 2026-12-03 at 7.18.15 PM.png" height="350" src="Screenshot%202026-12-03%20at%207.18.15%E2%80%AFPM.png" width="300"/>
-
+![Screenshot 2026-12-03 at 7.18.15 PM.png](images/Screenshot%202026-12-03%20at%207.18.15%E2%80%AFPM.png)
 ---
-<img alt="Screenshot 2026-12-03 at 7.20.49 PM.png" height="350" src="Screenshot%202026-12-03%20at%207.20.49%E2%80%AFPM.png" width="300"/>
+![Screenshot 2026-12-03 at 7.20.49 PM.png](images/Screenshot%202026-12-03%20at%207.20.49%E2%80%AFPM.png)
